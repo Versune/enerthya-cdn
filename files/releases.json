@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.5.1",
+    "published": "2026-12-14T20:45:49Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.5.1",
+    "notes": "## [1.5.1](https://github.com/Versune/enerthya-host/compare/v1.5.0...v1.5.1) (2026-12-14)\n\n\n### Bug Fixes\n\n* ask before an application, a domain or a project is removed ([#284](https://github.com/Versune/enerthya-host/issues/284)) ([0f975c6](https://github.com/Versune/enerthya-host/commit/0f975c69e9effd05939ec75d7ac16080d443ea74))"
+  },
+  {
     "version": "1.5.0",
     "published": "2026-12-14T19:35:20Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.5.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-14T04:15:07Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.4.0",
     "notes": "## [1.4.0](https://github.com/Versune/enerthya-host/compare/v1.3.0...v1.4.0) (2026-12-14)\n\n\n### Features\n\n* keep seven days of CPU and memory ([#279](https://github.com/Versune/enerthya-host/issues/279)) ([52cd377](https://github.com/Versune/enerthya-host/commit/52cd377e1d91d247e018cee5bc6b94a696733230))"
-  },
-  {
-    "version": "1.3.0",
-    "published": "2026-12-14T03:32:22Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.3.0",
-    "notes": "## [1.3.0](https://github.com/Versune/enerthya-host/compare/v1.2.0...v1.3.0) (2026-12-14)\n\n\n### Features\n\n* let an assistant deploy and roll back, with a key that allows it ([#277](https://github.com/Versune/enerthya-host/issues/277)) ([2e3fe5e](https://github.com/Versune/enerthya-host/commit/2e3fe5e3821e81621ac3dc35c037686349fa145b))"
   }
 ]
