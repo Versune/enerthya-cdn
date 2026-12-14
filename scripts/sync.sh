@@ -29,8 +29,10 @@ gh api "repos/$SOURCE/releases?per_page=20" | jq --argjson keep "$KEEP" '
 mapfile -t TAGS < <(jq -r '.[].tag_name' "$TMP/releases.json")
 [ "${#TAGS[@]}" -gt 0 ] || { echo "No release with a package." >&2; exit 1; }
 
+# The branch is called packages and has a folder for each version, so its raw
+# address is the one the CDN shows: packages/vX.Y.Z/file.
 # ---- packages: one commit without history, so old packages do not pile up ----
-git fetch -q origin packages 2>/dev/null && HAVE="$(git ls-tree --name-only FETCH_HEAD packages/ | sed 's#.*/##' | sort)" || HAVE=""
+git fetch -q origin packages 2>/dev/null && HAVE="$(git ls-tree --name-only FETCH_HEAD | sort)" || HAVE=""
 WANT="$(printf '%s\n' "${TAGS[@]}" | sort)"
 if [ "$HAVE" != "$WANT" ]; then
   git worktree add -q --detach "$TMP/tree"
@@ -38,12 +40,12 @@ if [ "$HAVE" != "$WANT" ]; then
   git checkout -q --orphan "packages-$$"
   git rm -rfq .
   for tag in "${TAGS[@]}"; do
-    mkdir -p "packages/$tag"
-    gh release download "$tag" -R "$SOURCE" -D "packages/$tag" \
+    mkdir "$tag"
+    gh release download "$tag" -R "$SOURCE" -D "$tag" \
       -p SHA256SUMS -p "enerthya-host-$tag.tar.gz"
-    (cd "packages/$tag" && sha256sum --check --strict SHA256SUMS)
+    (cd "$tag" && sha256sum --check --strict SHA256SUMS)
   done
-  git add packages
+  git add .
   git commit -qm "chore: packages up to ${TAGS[0]}"
   COMMIT="$(git rev-parse HEAD)"
   cd "$ROOT"
@@ -61,7 +63,7 @@ bash -n "$TMP/install.sh"
 head -1 "$TMP/install.sh" | grep -q '^#!/usr/bin/env bash$'
 cp "$TMP/install.sh" files/install.sh
 
-SUM="$(git show "packages:packages/$LATEST/SHA256SUMS" 2>/dev/null || git show "FETCH_HEAD:packages/$LATEST/SHA256SUMS")"
+SUM="$(git show "packages:$LATEST/SHA256SUMS" 2>/dev/null || git show "FETCH_HEAD:$LATEST/SHA256SUMS")"
 jq --arg cdn "$CDN" --arg sum "${SUM%% *}" '.[0] | {
   "enerthya-host": {
     version: (.tag_name | ltrimstr("v")),
