@@ -1,10 +1,12 @@
 name: Sync releases
 
-# Looks for a new release of Enerthya Host every hour. Run it by hand to have it
-# right away.
+# Enerthya Host's release workflow starts this as soon as a release carries its
+# package, when its CDN_SYNC_TOKEN is set. The schedule is the fallback: GitHub
+# delays and drops scheduled runs, so it looks often, off the top of the hour,
+# and a run with nothing new takes seconds.
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "7-59/10 * * * *"
   workflow_dispatch:
 
 permissions:
