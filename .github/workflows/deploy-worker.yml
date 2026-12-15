@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/deploy-worker.yml"
       - "src/worker.js"
       - "wrangler.jsonc"
   workflow_dispatch:
