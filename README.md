@@ -55,10 +55,20 @@ prove who made the file. The release page of Enerthya Host has the original `SHA
 ```sh
 npm test
 bash scripts/sync.sh      # needs gh; commits here, pushes only with --push
-npx wrangler deploy
+npx wrangler deploy        # manual deploy
 ```
 
-There are no dependencies. Deploying needs access to the Cloudflare account, and is done by hand.
+Changes to `src/worker.js` or `wrangler.jsonc` merged into `main` deploy automatically through
+[GitHub Actions](.github/workflows/deploy-worker.yml). The workflow can also be run from the Actions
+tab with **Run workflow**.
+
+Set these repository Actions secrets before the first automated deployment:
+
+- `CLOUDFLARE_API_TOKEN`: an account API token with Workers Editor access scoped to this Worker
+  and Workers Routes Write for the zone `enerthya.website` (needed for the custom domain).
+- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID that owns the Worker.
+
+Keep the token in GitHub Actions secrets. Do not put it in the repository.
 
 ## License
 
