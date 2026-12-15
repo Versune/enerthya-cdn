@@ -38,8 +38,9 @@ scripts/sync.sh    copies new releases of Enerthya Host into this repository
 ```
 
 [A workflow](.github/workflows/sync.yml) copies each new release of Enerthya Host here, checking
-its package against the checksum. Enerthya Host's release workflow starts it as soon as the package
-is attached; every ten minutes it also looks on its own, in case that start did not arrive. The Worker fetches files from this
+its package against the checksum. When `CDN_SYNC_TOKEN` is set in Enerthya Host, its release workflow
+starts it as soon as the package is attached; every ten minutes it also looks on its own, so a
+release arrives without the token too. The Worker fetches files from this
 repository and keeps copies in Cloudflare's cache: five minutes for `files/`, up to a year for a
 package, because a published version never changes. There is no key to hold.
 
