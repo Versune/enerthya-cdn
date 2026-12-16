@@ -59,8 +59,8 @@ npx wrangler deploy        # manual deploy
 ```
 
 Changes to `src/worker.js` or `wrangler.jsonc` merged into `main` deploy automatically through
-[GitHub Actions](.github/workflows/deploy-worker.yml). The workflow can also be run from the Actions
-tab with **Run workflow**.
+[GitHub Actions](.github/workflows/deploy-worker.yml), once `npm test` passes there. The workflow
+can also be run from the Actions tab with **Run workflow**.
 
 Set these repository Actions secrets before the first automated deployment:
 
