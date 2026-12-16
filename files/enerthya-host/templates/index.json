@@ -22,7 +22,9 @@
       "port": 3001,
       "healthcheckPath": "/api/entry-page",
       "docsUrl": "https://github.com/louislam/uptime-kuma/wiki",
-      "dataPaths": ["/app/data"],
+      "dataPaths": [
+        "/app/data"
+      ],
       "caveat": "Its data is kept in a volume across deployments. The panel does not back that volume up.",
       "variables": []
     },
@@ -30,12 +32,14 @@
       "id": "grafana",
       "name": "Grafana",
       "summary": "Dashboards and alerting",
-      "description": "Grafana's dashboard server on port 3000, with its own health endpoint at /api/health.",
+      "description": "Grafana's dashboard server on port 3000, with its own health endpoint at /api/health. Every field below is a Grafana environment variable; leave one empty to keep the image default.",
       "image": "grafana/grafana:11.2.0",
       "port": 3000,
       "healthcheckPath": "/api/health",
-      "docsUrl": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/",
-      "dataPaths": ["/var/lib/grafana"],
+      "docsUrl": "https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/",
+      "dataPaths": [
+        "/var/lib/grafana"
+      ],
       "caveat": "Its data is kept in a volume across deployments. The panel does not back that volume up.",
       "variables": [
         {
@@ -47,7 +51,181 @@
         {
           "key": "GF_SECURITY_ADMIN_PASSWORD",
           "label": "Admin password",
+          "required": false,
           "help": "Set it now: the panel stores the value encrypted and never shows it again. Left empty, Grafana keeps its default admin/admin.",
+          "secret": true
+        },
+        {
+          "key": "GF_USERS_ALLOW_SIGN_UP",
+          "label": "Allow sign up",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "GF_AUTH_ANONYMOUS_ENABLED",
+          "label": "Anonymous access",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "GF_AUTH_ANONYMOUS_ORG_ROLE",
+          "label": "Anonymous role",
+          "required": false,
+          "defaultValue": "Viewer"
+        },
+        {
+          "key": "GF_AUTH_DISABLE_LOGIN_FORM",
+          "label": "Disable login form",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "GF_SERVER_ROOT_URL",
+          "label": "Root URL",
+          "required": false,
+          "help": "Public URL of this Grafana, including https when a domain fronts it."
+        },
+        {
+          "key": "GF_SERVER_DOMAIN",
+          "label": "Domain",
+          "required": false
+        },
+        {
+          "key": "GF_SERVER_PROTOCOL",
+          "label": "Protocol",
+          "required": false,
+          "defaultValue": "http"
+        },
+        {
+          "key": "GF_SERVER_HTTP_PORT",
+          "label": "HTTP port",
+          "required": false,
+          "defaultValue": "3000"
+        },
+        {
+          "key": "GF_SERVER_ENFORCE_DOMAIN",
+          "label": "Enforce domain",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "GF_SECURITY_COOKIE_SECURE",
+          "label": "Secure cookie",
+          "required": false,
+          "help": "Set true once a TLS domain fronts Grafana.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "GF_SECURITY_ALLOW_EMBEDDING",
+          "label": "Allow embedding",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "GF_SECURITY_DISABLE_GRAVATAR",
+          "label": "Disable Gravatar",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "GF_SMTP_ENABLED",
+          "label": "SMTP enabled",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "GF_SMTP_HOST",
+          "label": "SMTP host",
+          "required": false
+        },
+        {
+          "key": "GF_SMTP_USER",
+          "label": "SMTP user",
+          "required": false
+        },
+        {
+          "key": "GF_SMTP_PASSWORD",
+          "label": "SMTP password",
+          "required": false,
+          "secret": true
+        },
+        {
+          "key": "GF_SMTP_FROM_ADDRESS",
+          "label": "SMTP from address",
+          "required": false
+        },
+        {
+          "key": "GF_SMTP_FROM_NAME",
+          "label": "SMTP from name",
+          "required": false
+        },
+        {
+          "key": "GF_SMTP_SKIP_VERIFY",
+          "label": "SMTP skip verify",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "GF_INSTALL_PLUGINS",
+          "label": "Plugins",
+          "required": false,
+          "help": "Comma-separated plugin ids, installed on startup."
+        },
+        {
+          "key": "GF_LOG_LEVEL",
+          "label": "Log level",
+          "required": false,
+          "defaultValue": "info"
+        },
+        {
+          "key": "GF_ANALYTICS_REPORTING_ENABLED",
+          "label": "Usage reporting",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "GF_ANALYTICS_CHECK_FOR_UPDATES",
+          "label": "Check for updates",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "GF_UNIFIED_ALERTING_ENABLED",
+          "label": "Unified alerting",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "GF_DATE_FORMATS_DEFAULT_TIMEZONE",
+          "label": "Timezone",
+          "required": false,
+          "defaultValue": "browser"
+        },
+        {
+          "key": "GF_DATABASE_TYPE",
+          "label": "Database type",
+          "required": false,
+          "help": "sqlite3 uses the data volume. postgres or mysql needs a host this environment can reach.",
+          "defaultValue": "sqlite3"
+        },
+        {
+          "key": "GF_DATABASE_HOST",
+          "label": "Database host",
+          "required": false
+        },
+        {
+          "key": "GF_DATABASE_NAME",
+          "label": "Database name",
+          "required": false
+        },
+        {
+          "key": "GF_DATABASE_USER",
+          "label": "Database user",
+          "required": false
+        },
+        {
+          "key": "GF_DATABASE_PASSWORD",
+          "label": "Database password",
           "required": false,
           "secret": true
         }
@@ -57,19 +235,21 @@
       "id": "n8n",
       "name": "n8n",
       "summary": "Workflow automation",
-      "description": "n8n's editor and workflow runner on port 5678, with its health endpoint at /healthz.",
+      "description": "n8n's editor and workflow runner on port 5678, with its health endpoint at /healthz. Every field below is an n8n environment variable; leave one empty to keep the image default.",
       "image": "n8nio/n8n:1.70.3",
       "port": 5678,
       "healthcheckPath": "/healthz",
-      "docsUrl": "https://docs.n8n.io/hosting/installation/docker/",
-      "dataPaths": ["/home/node/.n8n"],
+      "docsUrl": "https://docs.n8n.io/hosting/configuration/environment-variables/",
+      "dataPaths": [
+        "/home/node/.n8n"
+      ],
       "caveat": "Workflows and the encryption key are kept in a volume across deployments. The panel does not back that volume up.",
       "variables": [
         {
           "key": "N8N_SECURE_COOKIE",
           "label": "Secure cookie",
-          "help": "Keep false while the panel serves the app over plain HTTP; set true once a TLS domain fronts it.",
           "required": false,
+          "help": "Keep false while the panel serves the app over plain HTTP; set true once a TLS domain fronts it.",
           "defaultValue": "false"
         },
         {
@@ -77,6 +257,598 @@
           "label": "Timezone",
           "required": false,
           "defaultValue": "UTC"
+        },
+        {
+          "key": "N8N_HOST",
+          "label": "Host",
+          "required": false,
+          "defaultValue": "localhost"
+        },
+        {
+          "key": "N8N_PORT",
+          "label": "Port",
+          "required": false,
+          "defaultValue": "5678"
+        },
+        {
+          "key": "N8N_PROTOCOL",
+          "label": "Protocol",
+          "required": false,
+          "defaultValue": "http"
+        },
+        {
+          "key": "N8N_EDITOR_BASE_URL",
+          "label": "Editor base URL",
+          "required": false,
+          "help": "Public URL of the editor, including https when a domain fronts it."
+        },
+        {
+          "key": "WEBHOOK_URL",
+          "label": "Webhook URL",
+          "required": false,
+          "help": "Public base URL n8n writes into webhook URLs."
+        },
+        {
+          "key": "N8N_PROXY_HOPS",
+          "label": "Proxy hops",
+          "required": false,
+          "defaultValue": "1"
+        },
+        {
+          "key": "N8N_ENCRYPTION_KEY",
+          "label": "Encryption key",
+          "required": false,
+          "help": "Leave empty on the first run and n8n generates one inside the data volume. Set it only to restore an existing volume.",
+          "secret": true
+        },
+        {
+          "key": "N8N_BASIC_AUTH_ACTIVE",
+          "label": "Basic auth",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "N8N_BASIC_AUTH_USER",
+          "label": "Basic auth user",
+          "required": false
+        },
+        {
+          "key": "N8N_BASIC_AUTH_PASSWORD",
+          "label": "Basic auth password",
+          "required": false,
+          "secret": true
+        },
+        {
+          "key": "N8N_LOG_LEVEL",
+          "label": "Log level",
+          "required": false,
+          "defaultValue": "info"
+        },
+        {
+          "key": "N8N_DIAGNOSTICS_ENABLED",
+          "label": "Diagnostics",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "N8N_HIRING_BANNER_ENABLED",
+          "label": "Hiring banner",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "N8N_METRICS",
+          "label": "Metrics",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "N8N_RUNNERS_ENABLED",
+          "label": "Task runners",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "EXECUTIONS_DATA_PRUNE",
+          "label": "Prune executions",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "EXECUTIONS_DATA_MAX_AGE",
+          "label": "Execution max age",
+          "required": false,
+          "help": "Hours kept when pruning is on.",
+          "defaultValue": "336"
+        },
+        {
+          "key": "N8N_DEFAULT_BINARY_DATA_MODE",
+          "label": "Binary data mode",
+          "required": false,
+          "defaultValue": "default"
+        },
+        {
+          "key": "N8N_EMAIL_MODE",
+          "label": "Email mode",
+          "required": false,
+          "defaultValue": "smtp"
+        },
+        {
+          "key": "N8N_SMTP_HOST",
+          "label": "SMTP host",
+          "required": false
+        },
+        {
+          "key": "N8N_SMTP_PORT",
+          "label": "SMTP port",
+          "required": false,
+          "defaultValue": "465"
+        },
+        {
+          "key": "N8N_SMTP_USER",
+          "label": "SMTP user",
+          "required": false
+        },
+        {
+          "key": "N8N_SMTP_PASS",
+          "label": "SMTP password",
+          "required": false,
+          "secret": true
+        },
+        {
+          "key": "N8N_SMTP_SENDER",
+          "label": "SMTP sender",
+          "required": false
+        },
+        {
+          "key": "N8N_SMTP_SSL",
+          "label": "SMTP SSL",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "NODE_ENV",
+          "label": "Node environment",
+          "required": false,
+          "defaultValue": "production"
+        },
+        {
+          "key": "N8N_TEMPLATES_ENABLED",
+          "label": "Template library",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "N8N_VERSION_NOTIFICATIONS_ENABLED",
+          "label": "Version notifications",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "N8N_PERSONALIZATION_ENABLED",
+          "label": "Personalization",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "EXECUTIONS_TIMEOUT",
+          "label": "Execution timeout",
+          "required": false,
+          "help": "Seconds. -1 disables the timeout.",
+          "defaultValue": "-1"
+        }
+      ]
+    },
+    {
+      "id": "adminer",
+      "name": "Adminer",
+      "summary": "Database client in one file",
+      "description": "Adminer on port 8080. It does not store data. Point it at a database this environment can already reach.",
+      "image": "adminer:6.3.2",
+      "port": 8080,
+      "healthcheckPath": "/",
+      "docsUrl": "https://hub.docker.com/_/adminer",
+      "dataPaths": [],
+      "caveat": "Adminer is a client, not a database. The panel does not give it a server of its own.",
+      "variables": [
+        {
+          "key": "ADMINER_DEFAULT_SERVER",
+          "label": "Default server",
+          "required": false,
+          "help": "Host name of the database, as this environment can resolve it."
+        },
+        {
+          "key": "ADMINER_DESIGN",
+          "label": "Design",
+          "required": false
+        },
+        {
+          "key": "ADMINER_PLUGINS",
+          "label": "Plugins",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "code-server",
+      "name": "code-server",
+      "summary": "VS Code in the browser",
+      "description": "coder.com's code-server on port 8080. The health endpoint is /healthz. A password is required before it will start.",
+      "image": "codercom/code-server:4.150.0-debian",
+      "port": 8080,
+      "healthcheckPath": "/healthz",
+      "docsUrl": "https://github.com/coder/code-server/blob/main/docs/install.md",
+      "dataPaths": [
+        "/home/coder"
+      ],
+      "caveat": "The home directory is kept in a volume. The panel does not back that volume up. Set a password; there is no default.",
+      "variables": [
+        {
+          "key": "PASSWORD",
+          "label": "Password",
+          "required": true,
+          "help": "Required. The panel stores it encrypted and never shows it again.",
+          "secret": true
+        },
+        {
+          "key": "HASHED_PASSWORD",
+          "label": "Hashed password",
+          "required": false,
+          "help": "Optional argon2 or bcrypt hash. PASSWORD is still required by this template.",
+          "secret": true
+        },
+        {
+          "key": "SUDO_PASSWORD",
+          "label": "Sudo password",
+          "required": false,
+          "secret": true
+        },
+        {
+          "key": "PROXY_DOMAIN",
+          "label": "Proxy domain",
+          "required": false,
+          "help": "Domain of this editor when it is served behind the proxy."
+        }
+      ]
+    },
+    {
+      "id": "gitea",
+      "name": "Gitea",
+      "summary": "Git hosting",
+      "description": "Gitea's rootless image on port 3000. The health endpoint is /api/healthz. It keeps its own SQLite database in the data volume unless you edit app.ini there.",
+      "image": "gitea/gitea:28.4.0-rootless",
+      "port": 3000,
+      "healthcheckPath": "/api/healthz",
+      "docsUrl": "https://docs.gitea.com/installation/install-with-docker",
+      "dataPaths": [
+        "/var/lib/gitea",
+        "/etc/gitea"
+      ],
+      "caveat": "Repositories and app.ini are kept in volumes. The panel does not back those volumes up. Settings whose names are not uppercase cannot be stored as variables; edit app.ini in the volume.",
+      "variables": [
+        {
+          "key": "USER_UID",
+          "label": "User id",
+          "required": false,
+          "defaultValue": "1000"
+        },
+        {
+          "key": "USER_GID",
+          "label": "Group id",
+          "required": false,
+          "defaultValue": "1000"
+        },
+        {
+          "key": "GITEA_WORK_DIR",
+          "label": "Work directory",
+          "required": false,
+          "defaultValue": "/var/lib/gitea"
+        },
+        {
+          "key": "GITEA_CUSTOM",
+          "label": "Custom directory",
+          "required": false,
+          "defaultValue": "/var/lib/gitea/custom"
+        },
+        {
+          "key": "GITEA_APP_INI",
+          "label": "Config file",
+          "required": false,
+          "defaultValue": "/etc/gitea/app.ini"
+        },
+        {
+          "key": "GITEA_TEMP",
+          "label": "Temp directory",
+          "required": false,
+          "defaultValue": "/tmp/gitea"
+        },
+        {
+          "key": "TMPDIR",
+          "label": "TMPDIR",
+          "required": false,
+          "defaultValue": "/tmp/gitea"
+        },
+        {
+          "key": "HOME",
+          "label": "Home",
+          "required": false,
+          "defaultValue": "/var/lib/gitea/git"
+        }
+      ]
+    },
+    {
+      "id": "meilisearch",
+      "name": "Meilisearch",
+      "summary": "Search engine",
+      "description": "Meilisearch on port 7700. The health endpoint is /health. The variables below are the ones the image reads; leave one empty to keep its default.",
+      "image": "getmeili/meilisearch:v1.60.1",
+      "port": 7700,
+      "healthcheckPath": "/health",
+      "docsUrl": "https://www.meilisearch.com/docs/learn/self_hosted/configure_meilisearch",
+      "dataPaths": [
+        "/meili_data"
+      ],
+      "caveat": "The index is kept in a volume. The panel does not back that volume up. Set a master key before pointing a real application at it.",
+      "variables": [
+        {
+          "key": "MEILI_MASTER_KEY",
+          "label": "Master key",
+          "required": false,
+          "help": "Required once MEILI_ENV is production. The panel stores it encrypted.",
+          "secret": true
+        },
+        {
+          "key": "MEILI_ENV",
+          "label": "Environment",
+          "required": false,
+          "help": "development allows an empty master key. production refuses to start without one.",
+          "defaultValue": "development"
+        },
+        {
+          "key": "MEILI_NO_ANALYTICS",
+          "label": "Disable analytics",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "MEILI_LOG_LEVEL",
+          "label": "Log level",
+          "required": false,
+          "defaultValue": "INFO"
+        },
+        {
+          "key": "MEILI_HTTP_ADDR",
+          "label": "HTTP address",
+          "required": false,
+          "defaultValue": "0.0.0.0:7700"
+        },
+        {
+          "key": "MEILI_DB_PATH",
+          "label": "Database path",
+          "required": false,
+          "defaultValue": "/meili_data"
+        },
+        {
+          "key": "MEILI_SERVER_PROVIDER",
+          "label": "Server provider",
+          "required": false,
+          "defaultValue": "docker"
+        },
+        {
+          "key": "MEILI_MAX_INDEXING_MEMORY",
+          "label": "Max indexing memory",
+          "required": false
+        },
+        {
+          "key": "MEILI_MAX_INDEXING_THREADS",
+          "label": "Max indexing threads",
+          "required": false
+        },
+        {
+          "key": "MEILI_HTTP_PAYLOAD_SIZE_LIMIT",
+          "label": "Payload size limit",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "vaultwarden",
+      "name": "Vaultwarden",
+      "summary": "Bitwarden-compatible server",
+      "description": "Vaultwarden 1.37.5 on port 80. The health endpoint is /alive. The fields are its configuration variables, capped at the thirty-two the panel can store. Leave one empty to keep the image default.",
+      "image": "vaultwarden/server:1.37.5",
+      "port": 80,
+      "healthcheckPath": "/alive",
+      "docsUrl": "https://github.com/dani-garcia/vaultwarden/wiki/Configuration-overview",
+      "dataPaths": [
+        "/data"
+      ],
+      "caveat": "The vault is kept in a volume. The panel does not back that volume up. Set an admin token and turn signups off once the first account exists.",
+      "variables": [
+        {
+          "key": "DOMAIN",
+          "label": "Domain",
+          "required": false,
+          "help": "Public URL of this vault, including https when a domain fronts it."
+        },
+        {
+          "key": "SIGNUPS_ALLOWED",
+          "label": "Signups allowed",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "SIGNUPS_VERIFY",
+          "label": "Verify signups",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "SIGNUPS_DOMAINS_WHITELIST",
+          "label": "Signup domains",
+          "required": false
+        },
+        {
+          "key": "INVITATIONS_ALLOWED",
+          "label": "Invitations allowed",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "EMERGENCY_ACCESS_ALLOWED",
+          "label": "Emergency access",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "SENDS_ALLOWED",
+          "label": "Sends allowed",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "EMAIL_CHANGE_ALLOWED",
+          "label": "Email change allowed",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "ADMIN_TOKEN",
+          "label": "Admin token",
+          "required": false,
+          "help": "Plain text or an argon2 hash. The panel stores it encrypted.",
+          "secret": true
+        },
+        {
+          "key": "DISABLE_ADMIN_TOKEN",
+          "label": "Disable admin token",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "DATABASE_URL",
+          "label": "Database URL",
+          "required": false,
+          "help": "Empty uses SQLite in the data volume."
+        },
+        {
+          "key": "ENABLE_DB_WAL",
+          "label": "SQLite WAL",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "LOG_LEVEL",
+          "label": "Log level",
+          "required": false,
+          "defaultValue": "info"
+        },
+        {
+          "key": "EXTENDED_LOGGING",
+          "label": "Extended logging",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "SHOW_PASSWORD_HINT",
+          "label": "Show password hint",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "PASSWORD_HINTS_ALLOWED",
+          "label": "Password hints",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "ORG_CREATION_USERS",
+          "label": "Who can create orgs",
+          "required": false
+        },
+        {
+          "key": "IP_HEADER",
+          "label": "IP header",
+          "required": false
+        },
+        {
+          "key": "ENABLE_WEBSOCKET",
+          "label": "WebSocket",
+          "required": false,
+          "defaultValue": "true"
+        },
+        {
+          "key": "PUSH_ENABLED",
+          "label": "Push",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "ICON_CACHE_TTL",
+          "label": "Icon cache TTL",
+          "required": false,
+          "defaultValue": "2592000"
+        },
+        {
+          "key": "SSO_ENABLED",
+          "label": "SSO",
+          "required": false,
+          "defaultValue": "false"
+        },
+        {
+          "key": "YUBICO_CLIENT_ID",
+          "label": "Yubico client id",
+          "required": false
+        },
+        {
+          "key": "YUBICO_SECRET_KEY",
+          "label": "Yubico secret",
+          "required": false,
+          "secret": true
+        },
+        {
+          "key": "SMTP_HOST",
+          "label": "SMTP host",
+          "required": false
+        },
+        {
+          "key": "SMTP_FROM",
+          "label": "SMTP from",
+          "required": false
+        },
+        {
+          "key": "SMTP_FROM_NAME",
+          "label": "SMTP from name",
+          "required": false
+        },
+        {
+          "key": "SMTP_USERNAME",
+          "label": "SMTP username",
+          "required": false
+        },
+        {
+          "key": "SMTP_PASSWORD",
+          "label": "SMTP password",
+          "required": false,
+          "secret": true
+        },
+        {
+          "key": "SMTP_PORT",
+          "label": "SMTP port",
+          "required": false,
+          "defaultValue": "587"
+        },
+        {
+          "key": "SMTP_SECURITY",
+          "label": "SMTP security",
+          "required": false,
+          "defaultValue": "starttls"
+        },
+        {
+          "key": "SMTP_TIMEOUT",
+          "label": "SMTP timeout",
+          "required": false,
+          "defaultValue": "15"
         }
       ]
     }

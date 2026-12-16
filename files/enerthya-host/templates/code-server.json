@@ -1,0 +1,42 @@
+{
+  "id": "code-server",
+  "name": "code-server",
+  "summary": "VS Code in the browser",
+  "description": "coder.com's code-server on port 8080. The health endpoint is /healthz. A password is required before it will start.",
+  "image": "codercom/code-server:4.150.0-debian",
+  "port": 8080,
+  "healthcheckPath": "/healthz",
+  "docsUrl": "https://github.com/coder/code-server/blob/main/docs/install.md",
+  "dataPaths": [
+    "/home/coder"
+  ],
+  "caveat": "The home directory is kept in a volume. The panel does not back that volume up. Set a password; there is no default.",
+  "variables": [
+    {
+      "key": "PASSWORD",
+      "label": "Password",
+      "required": true,
+      "help": "Required. The panel stores it encrypted and never shows it again.",
+      "secret": true
+    },
+    {
+      "key": "HASHED_PASSWORD",
+      "label": "Hashed password",
+      "required": false,
+      "help": "Optional argon2 or bcrypt hash. PASSWORD is still required by this template.",
+      "secret": true
+    },
+    {
+      "key": "SUDO_PASSWORD",
+      "label": "Sudo password",
+      "required": false,
+      "secret": true
+    },
+    {
+      "key": "PROXY_DOMAIN",
+      "label": "Proxy domain",
+      "required": false,
+      "help": "Domain of this editor when it is served behind the proxy."
+    }
+  ]
+}

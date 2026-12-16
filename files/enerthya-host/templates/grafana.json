@@ -2,12 +2,14 @@
   "id": "grafana",
   "name": "Grafana",
   "summary": "Dashboards and alerting",
-  "description": "Grafana's dashboard server on port 3000, with its own health endpoint at /api/health.",
+  "description": "Grafana's dashboard server on port 3000, with its own health endpoint at /api/health. Every field below is a Grafana environment variable; leave one empty to keep the image default.",
   "image": "grafana/grafana:11.2.0",
   "port": 3000,
   "healthcheckPath": "/api/health",
-  "docsUrl": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/",
-  "dataPaths": ["/var/lib/grafana"],
+  "docsUrl": "https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/",
+  "dataPaths": [
+    "/var/lib/grafana"
+  ],
   "caveat": "Its data is kept in a volume across deployments. The panel does not back that volume up.",
   "variables": [
     {
@@ -19,7 +21,181 @@
     {
       "key": "GF_SECURITY_ADMIN_PASSWORD",
       "label": "Admin password",
+      "required": false,
       "help": "Set it now: the panel stores the value encrypted and never shows it again. Left empty, Grafana keeps its default admin/admin.",
+      "secret": true
+    },
+    {
+      "key": "GF_USERS_ALLOW_SIGN_UP",
+      "label": "Allow sign up",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "key": "GF_AUTH_ANONYMOUS_ENABLED",
+      "label": "Anonymous access",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "key": "GF_AUTH_ANONYMOUS_ORG_ROLE",
+      "label": "Anonymous role",
+      "required": false,
+      "defaultValue": "Viewer"
+    },
+    {
+      "key": "GF_AUTH_DISABLE_LOGIN_FORM",
+      "label": "Disable login form",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "key": "GF_SERVER_ROOT_URL",
+      "label": "Root URL",
+      "required": false,
+      "help": "Public URL of this Grafana, including https when a domain fronts it."
+    },
+    {
+      "key": "GF_SERVER_DOMAIN",
+      "label": "Domain",
+      "required": false
+    },
+    {
+      "key": "GF_SERVER_PROTOCOL",
+      "label": "Protocol",
+      "required": false,
+      "defaultValue": "http"
+    },
+    {
+      "key": "GF_SERVER_HTTP_PORT",
+      "label": "HTTP port",
+      "required": false,
+      "defaultValue": "3000"
+    },
+    {
+      "key": "GF_SERVER_ENFORCE_DOMAIN",
+      "label": "Enforce domain",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "key": "GF_SECURITY_COOKIE_SECURE",
+      "label": "Secure cookie",
+      "required": false,
+      "help": "Set true once a TLS domain fronts Grafana.",
+      "defaultValue": "false"
+    },
+    {
+      "key": "GF_SECURITY_ALLOW_EMBEDDING",
+      "label": "Allow embedding",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "key": "GF_SECURITY_DISABLE_GRAVATAR",
+      "label": "Disable Gravatar",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "key": "GF_SMTP_ENABLED",
+      "label": "SMTP enabled",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "key": "GF_SMTP_HOST",
+      "label": "SMTP host",
+      "required": false
+    },
+    {
+      "key": "GF_SMTP_USER",
+      "label": "SMTP user",
+      "required": false
+    },
+    {
+      "key": "GF_SMTP_PASSWORD",
+      "label": "SMTP password",
+      "required": false,
+      "secret": true
+    },
+    {
+      "key": "GF_SMTP_FROM_ADDRESS",
+      "label": "SMTP from address",
+      "required": false
+    },
+    {
+      "key": "GF_SMTP_FROM_NAME",
+      "label": "SMTP from name",
+      "required": false
+    },
+    {
+      "key": "GF_SMTP_SKIP_VERIFY",
+      "label": "SMTP skip verify",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "key": "GF_INSTALL_PLUGINS",
+      "label": "Plugins",
+      "required": false,
+      "help": "Comma-separated plugin ids, installed on startup."
+    },
+    {
+      "key": "GF_LOG_LEVEL",
+      "label": "Log level",
+      "required": false,
+      "defaultValue": "info"
+    },
+    {
+      "key": "GF_ANALYTICS_REPORTING_ENABLED",
+      "label": "Usage reporting",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "key": "GF_ANALYTICS_CHECK_FOR_UPDATES",
+      "label": "Check for updates",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "key": "GF_UNIFIED_ALERTING_ENABLED",
+      "label": "Unified alerting",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "key": "GF_DATE_FORMATS_DEFAULT_TIMEZONE",
+      "label": "Timezone",
+      "required": false,
+      "defaultValue": "browser"
+    },
+    {
+      "key": "GF_DATABASE_TYPE",
+      "label": "Database type",
+      "required": false,
+      "help": "sqlite3 uses the data volume. postgres or mysql needs a host this environment can reach.",
+      "defaultValue": "sqlite3"
+    },
+    {
+      "key": "GF_DATABASE_HOST",
+      "label": "Database host",
+      "required": false
+    },
+    {
+      "key": "GF_DATABASE_NAME",
+      "label": "Database name",
+      "required": false
+    },
+    {
+      "key": "GF_DATABASE_USER",
+      "label": "Database user",
+      "required": false
+    },
+    {
+      "key": "GF_DATABASE_PASSWORD",
+      "label": "Database password",
       "required": false,
       "secret": true
     }
