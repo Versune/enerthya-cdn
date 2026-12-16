@@ -70,9 +70,17 @@ test('only the files of the CDN can be reached', async () => {
     '/releases.json',
     '/images/logo.png',
     '/packages/v1.2.3/SHA256SUMS',
+    '/enerthya-host/templates',
+    '/enerthya-host/templates/',
+    '/enerthya-host/templates/index.json',
+    '/enerthya-host/templates/uptime-kuma.json',
   ]) {
     assert.ok(resolve(path), path);
   }
+  assert.equal(
+    resolve('/enerthya-host/templates').url,
+    `${RAW}/main/files/enerthya-host/templates/index.json`,
+  );
   for (const path of [
     '/README.md',
     '/INSTALL.sh',
@@ -86,6 +94,11 @@ test('only the files of the CDN can be reached', async () => {
     '/packages/v1.2.3/enerthya-host-v1.2.4.tar.gz',
     '/packages/v1.2.3/SHA256SUMS/x',
     '//evil.example/install.sh',
+    '/enerthya-host/templates.json',
+    '/enerthya-host/templates/../install.sh',
+    '/enerthya-host/templates/%2e%2e/install.sh',
+    '/enerthya-host/templates/Nginx.json',
+    '/enerthya-host/templates/nginx.json/extra',
   ]) {
     assert.equal(resolve(new URL(HOST + path).pathname), null, path);
   }

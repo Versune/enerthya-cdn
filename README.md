@@ -25,8 +25,11 @@ sudo bash install.sh --with-runtime
 | `/packages/vX.Y.Z/enerthya-host-vX.Y.Z.tar.gz` | the package of one of those releases |
 | `/packages/vX.Y.Z/SHA256SUMS` | its checksum |
 | `/images/…` | logo and cover |
+| `/enerthya-host/templates` | the service-template catalog |
+| `/enerthya-host/templates/<id>.json` | one template: NGINX, Uptime Kuma, Grafana or n8n |
 
-Any other address is a 404.
+Any other address is a 404. The catalog is the same four templates the panel ships.
+It is a file the panel can be pointed at later; the panel does not fetch it.
 
 ## How it works
 
