@@ -1,0 +1,75 @@
+{
+  "id": "meilisearch",
+  "name": "Meilisearch",
+  "summary": "Search engine",
+  "description": "Meilisearch on port 7700. The health endpoint is /health. The variables below are the ones the image reads; leave one empty to keep its default.",
+  "image": "getmeili/meilisearch:v1.60.1",
+  "port": 7700,
+  "healthcheckPath": "/health",
+  "docsUrl": "https://www.meilisearch.com/docs/learn/self_hosted/configure_meilisearch",
+  "dataPaths": [
+    "/meili_data"
+  ],
+  "caveat": "The index is kept in a volume. The panel does not back that volume up. Set a master key before pointing a real application at it.",
+  "variables": [
+    {
+      "key": "MEILI_MASTER_KEY",
+      "label": "Master key",
+      "required": false,
+      "help": "Required once MEILI_ENV is production. The panel stores it encrypted.",
+      "secret": true
+    },
+    {
+      "key": "MEILI_ENV",
+      "label": "Environment",
+      "required": false,
+      "help": "development allows an empty master key. production refuses to start without one.",
+      "defaultValue": "development"
+    },
+    {
+      "key": "MEILI_NO_ANALYTICS",
+      "label": "Disable analytics",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "key": "MEILI_LOG_LEVEL",
+      "label": "Log level",
+      "required": false,
+      "defaultValue": "INFO"
+    },
+    {
+      "key": "MEILI_HTTP_ADDR",
+      "label": "HTTP address",
+      "required": false,
+      "defaultValue": "0.0.0.0:7700"
+    },
+    {
+      "key": "MEILI_DB_PATH",
+      "label": "Database path",
+      "required": false,
+      "defaultValue": "/meili_data"
+    },
+    {
+      "key": "MEILI_SERVER_PROVIDER",
+      "label": "Server provider",
+      "required": false,
+      "defaultValue": "docker"
+    },
+    {
+      "key": "MEILI_MAX_INDEXING_MEMORY",
+      "label": "Max indexing memory",
+      "required": false
+    },
+    {
+      "key": "MEILI_MAX_INDEXING_THREADS",
+      "label": "Max indexing threads",
+      "required": false
+    },
+    {
+      "key": "MEILI_HTTP_PAYLOAD_SIZE_LIMIT",
+      "label": "Payload size limit",
+      "required": false
+    }
+  ]
+}

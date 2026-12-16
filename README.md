@@ -26,10 +26,9 @@ sudo bash install.sh --with-runtime
 | `/packages/vX.Y.Z/SHA256SUMS` | its checksum |
 | `/images/…` | logo and cover |
 | `/enerthya-host/templates` | the service-template catalog |
-| `/enerthya-host/templates/<id>.json` | one template: NGINX, Uptime Kuma, Grafana or n8n |
+| `/enerthya-host/templates/<id>.json` | one template |
 
-Any other address is a 404. The catalog is the same four templates the panel ships.
-It is a file the panel can be pointed at later; the panel does not fetch it.
+Any other address is a 404. The catalog is what the panel reads: NGINX, Uptime Kuma, Grafana, n8n, Adminer, code-server, Gitea, Meilisearch and Vaultwarden. Each template lists the environment variables the panel can store, at most thirty-two.
 
 ## How it works
 

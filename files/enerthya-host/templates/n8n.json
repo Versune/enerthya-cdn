@@ -2,19 +2,21 @@
   "id": "n8n",
   "name": "n8n",
   "summary": "Workflow automation",
-  "description": "n8n's editor and workflow runner on port 5678, with its health endpoint at /healthz.",
+  "description": "n8n's editor and workflow runner on port 5678, with its health endpoint at /healthz. Every field below is an n8n environment variable; leave one empty to keep the image default.",
   "image": "n8nio/n8n:1.70.3",
   "port": 5678,
   "healthcheckPath": "/healthz",
-  "docsUrl": "https://docs.n8n.io/hosting/installation/docker/",
-  "dataPaths": ["/home/node/.n8n"],
+  "docsUrl": "https://docs.n8n.io/hosting/configuration/environment-variables/",
+  "dataPaths": [
+    "/home/node/.n8n"
+  ],
   "caveat": "Workflows and the encryption key are kept in a volume across deployments. The panel does not back that volume up.",
   "variables": [
     {
       "key": "N8N_SECURE_COOKIE",
       "label": "Secure cookie",
-      "help": "Keep false while the panel serves the app over plain HTTP; set true once a TLS domain fronts it.",
       "required": false,
+      "help": "Keep false while the panel serves the app over plain HTTP; set true once a TLS domain fronts it.",
       "defaultValue": "false"
     },
     {
@@ -22,6 +24,185 @@
       "label": "Timezone",
       "required": false,
       "defaultValue": "UTC"
+    },
+    {
+      "key": "N8N_HOST",
+      "label": "Host",
+      "required": false,
+      "defaultValue": "localhost"
+    },
+    {
+      "key": "N8N_PORT",
+      "label": "Port",
+      "required": false,
+      "defaultValue": "5678"
+    },
+    {
+      "key": "N8N_PROTOCOL",
+      "label": "Protocol",
+      "required": false,
+      "defaultValue": "http"
+    },
+    {
+      "key": "N8N_EDITOR_BASE_URL",
+      "label": "Editor base URL",
+      "required": false,
+      "help": "Public URL of the editor, including https when a domain fronts it."
+    },
+    {
+      "key": "WEBHOOK_URL",
+      "label": "Webhook URL",
+      "required": false,
+      "help": "Public base URL n8n writes into webhook URLs."
+    },
+    {
+      "key": "N8N_PROXY_HOPS",
+      "label": "Proxy hops",
+      "required": false,
+      "defaultValue": "1"
+    },
+    {
+      "key": "N8N_ENCRYPTION_KEY",
+      "label": "Encryption key",
+      "required": false,
+      "help": "Leave empty on the first run and n8n generates one inside the data volume. Set it only to restore an existing volume.",
+      "secret": true
+    },
+    {
+      "key": "N8N_BASIC_AUTH_ACTIVE",
+      "label": "Basic auth",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "key": "N8N_BASIC_AUTH_USER",
+      "label": "Basic auth user",
+      "required": false
+    },
+    {
+      "key": "N8N_BASIC_AUTH_PASSWORD",
+      "label": "Basic auth password",
+      "required": false,
+      "secret": true
+    },
+    {
+      "key": "N8N_LOG_LEVEL",
+      "label": "Log level",
+      "required": false,
+      "defaultValue": "info"
+    },
+    {
+      "key": "N8N_DIAGNOSTICS_ENABLED",
+      "label": "Diagnostics",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "key": "N8N_HIRING_BANNER_ENABLED",
+      "label": "Hiring banner",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "key": "N8N_METRICS",
+      "label": "Metrics",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "key": "N8N_RUNNERS_ENABLED",
+      "label": "Task runners",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "key": "EXECUTIONS_DATA_PRUNE",
+      "label": "Prune executions",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "key": "EXECUTIONS_DATA_MAX_AGE",
+      "label": "Execution max age",
+      "required": false,
+      "help": "Hours kept when pruning is on.",
+      "defaultValue": "336"
+    },
+    {
+      "key": "N8N_DEFAULT_BINARY_DATA_MODE",
+      "label": "Binary data mode",
+      "required": false,
+      "defaultValue": "default"
+    },
+    {
+      "key": "N8N_EMAIL_MODE",
+      "label": "Email mode",
+      "required": false,
+      "defaultValue": "smtp"
+    },
+    {
+      "key": "N8N_SMTP_HOST",
+      "label": "SMTP host",
+      "required": false
+    },
+    {
+      "key": "N8N_SMTP_PORT",
+      "label": "SMTP port",
+      "required": false,
+      "defaultValue": "465"
+    },
+    {
+      "key": "N8N_SMTP_USER",
+      "label": "SMTP user",
+      "required": false
+    },
+    {
+      "key": "N8N_SMTP_PASS",
+      "label": "SMTP password",
+      "required": false,
+      "secret": true
+    },
+    {
+      "key": "N8N_SMTP_SENDER",
+      "label": "SMTP sender",
+      "required": false
+    },
+    {
+      "key": "N8N_SMTP_SSL",
+      "label": "SMTP SSL",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "key": "NODE_ENV",
+      "label": "Node environment",
+      "required": false,
+      "defaultValue": "production"
+    },
+    {
+      "key": "N8N_TEMPLATES_ENABLED",
+      "label": "Template library",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "key": "N8N_VERSION_NOTIFICATIONS_ENABLED",
+      "label": "Version notifications",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "key": "N8N_PERSONALIZATION_ENABLED",
+      "label": "Personalization",
+      "required": false,
+      "defaultValue": "true"
+    },
+    {
+      "key": "EXECUTIONS_TIMEOUT",
+      "label": "Execution timeout",
+      "required": false,
+      "help": "Seconds. -1 disables the timeout.",
+      "defaultValue": "-1"
     }
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "id": "adminer",
+  "name": "Adminer",
+  "summary": "Database client in one file",
+  "description": "Adminer on port 8080. It does not store data. Point it at a database this environment can already reach.",
+  "image": "adminer:6.3.2",
+  "port": 8080,
+  "healthcheckPath": "/",
+  "docsUrl": "https://hub.docker.com/_/adminer",
+  "dataPaths": [],
+  "caveat": "Adminer is a client, not a database. The panel does not give it a server of its own.",
+  "variables": [
+    {
+      "key": "ADMINER_DEFAULT_SERVER",
+      "label": "Default server",
+      "required": false,
+      "help": "Host name of the database, as this environment can resolve it."
+    },
+    {
+      "key": "ADMINER_DESIGN",
+      "label": "Design",
+      "required": false
+    },
+    {
+      "key": "ADMINER_PLUGINS",
+      "label": "Plugins",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "gitea",
+  "name": "Gitea",
+  "summary": "Git hosting",
+  "description": "Gitea's rootless image on port 3000. The health endpoint is /api/healthz. It keeps its own SQLite database in the data volume unless you edit app.ini there.",
+  "image": "gitea/gitea:28.4.0-rootless",
+  "port": 3000,
+  "healthcheckPath": "/api/healthz",
+  "docsUrl": "https://docs.gitea.com/installation/install-with-docker",
+  "dataPaths": [
+    "/var/lib/gitea",
+    "/etc/gitea"
+  ],
+  "caveat": "Repositories and app.ini are kept in volumes. The panel does not back those volumes up. Settings whose names are not uppercase cannot be stored as variables; edit app.ini in the volume.",
+  "variables": [
+    {
+      "key": "USER_UID",
+      "label": "User id",
+      "required": false,
+      "defaultValue": "1000"
+    },
+    {
+      "key": "USER_GID",
+      "label": "Group id",
+      "required": false,
+      "defaultValue": "1000"
+    },
+    {
+      "key": "GITEA_WORK_DIR",
+      "label": "Work directory",
+      "required": false,
+      "defaultValue": "/var/lib/gitea"
+    },
+    {
+      "key": "GITEA_CUSTOM",
+      "label": "Custom directory",
+      "required": false,
+      "defaultValue": "/var/lib/gitea/custom"
+    },
+    {
+      "key": "GITEA_APP_INI",
+      "label": "Config file",
+      "required": false,
+      "defaultValue": "/etc/gitea/app.ini"
+    },
+    {
+      "key": "GITEA_TEMP",
+      "label": "Temp directory",
+      "required": false,
+      "defaultValue": "/tmp/gitea"
+    },
+    {
+      "key": "TMPDIR",
+      "label": "TMPDIR",
+      "required": false,
+      "defaultValue": "/tmp/gitea"
+    },
+    {
+      "key": "HOME",
+      "label": "Home",
+      "required": false,
+      "defaultValue": "/var/lib/gitea/git"
+    }
+  ]
+}
