@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.7.0",
+    "published": "2026-12-16T17:50:50Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.7.0",
+    "notes": "## [1.7.0](https://github.com/Versune/enerthya-host/compare/v1.6.0...v1.7.0) (2026-12-16)\n\n\n### Features\n\n* **worker:** prune images of removed applications in the orphan sweep ([#305](https://github.com/Versune/enerthya-host/issues/305)) ([deb8519](https://github.com/Versune/enerthya-host/commit/deb8519799a8d4704fb175fa2c4406561e11fb70))\n\n\n### Bug Fixes\n\n* report log stream drops and release follower slots on end ([#302](https://github.com/Versune/enerthya-host/issues/302)) ([edf5c09](https://github.com/Versune/enerthya-host/commit/edf5c097417b1befa26661b737e81a6e195c2942))"
+  },
+  {
     "version": "1.6.0",
     "published": "2026-12-15T22:20:40Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.6.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-14T20:45:49Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.5.1",
     "notes": "## [1.5.1](https://github.com/Versune/enerthya-host/compare/v1.5.0...v1.5.1) (2026-12-14)\n\n\n### Bug Fixes\n\n* ask before an application, a domain or a project is removed ([#284](https://github.com/Versune/enerthya-host/issues/284)) ([0f975c6](https://github.com/Versune/enerthya-host/commit/0f975c69e9effd05939ec75d7ac16080d443ea74))"
-  },
-  {
-    "version": "1.5.0",
-    "published": "2026-12-14T19:35:20Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.5.0",
-    "notes": "## [1.5.0](https://github.com/Versune/enerthya-host/compare/v1.4.0...v1.5.0) (2026-12-14)\n\n\n### Features\n\n* application alerts, swaps that let requests finish, and installs from the CDN ([#283](https://github.com/Versune/enerthya-host/issues/283)) ([c0fada5](https://github.com/Versune/enerthya-host/commit/c0fada5eaed06b4851b8d1b3d2e624a4097907f1))\n* serve domains from another server ([#281](https://github.com/Versune/enerthya-host/issues/281)) ([8aee225](https://github.com/Versune/enerthya-host/commit/8aee225c67a0e4cc6f61ff672d9171e610fb5807))"
   }
 ]
