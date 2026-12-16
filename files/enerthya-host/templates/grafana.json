@@ -1,0 +1,27 @@
+{
+  "id": "grafana",
+  "name": "Grafana",
+  "summary": "Dashboards and alerting",
+  "description": "Grafana's dashboard server on port 3000, with its own health endpoint at /api/health.",
+  "image": "grafana/grafana:11.2.0",
+  "port": 3000,
+  "healthcheckPath": "/api/health",
+  "docsUrl": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/",
+  "dataPaths": ["/var/lib/grafana"],
+  "caveat": "Its data is kept in a volume across deployments. The panel does not back that volume up.",
+  "variables": [
+    {
+      "key": "GF_SECURITY_ADMIN_USER",
+      "label": "Admin user",
+      "required": false,
+      "defaultValue": "admin"
+    },
+    {
+      "key": "GF_SECURITY_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "help": "Set it now: the panel stores the value encrypted and never shows it again. Left empty, Grafana keeps its default admin/admin.",
+      "required": false,
+      "secret": true
+    }
+  ]
+}

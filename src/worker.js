@@ -23,11 +23,21 @@ const TEXT = 'text/plain; charset=utf-8';
 
 const FILE = /^\/(install\.sh|(versions|releases)\.json|images\/[a-z0-9-]+\.(png|svg|webp))$/;
 const PACKAGE = /^\/packages\/(v\d+\.\d+\.\d+)\/(SHA256SUMS|enerthya-host-\1\.tar\.gz)$/;
+const TEMPLATE_FILE = /^\/enerthya-host\/templates\/(index|[a-z0-9][a-z0-9-]*)\.json$/;
+
+/** The catalog, or one template in it. A bare directory address is the catalog. */
+export function templatePath(path) {
+  const bare = path.length > 1 ? path.replace(/\/$/, '') : path;
+  if (bare === '/enerthya-host/templates') return '/enerthya-host/templates/index.json';
+  return TEMPLATE_FILE.test(bare) ? bare : null;
+}
 
 /** Where a path is kept and for how long, or null when it is not one of ours. */
 export function resolve(path) {
   const type = TYPES[path.split('.').pop()] ?? TEXT;
   if (FILE.test(path)) return { url: `${REPO}/main/files${path}`, type, seconds: FIVE_MINUTES };
+  const template = templatePath(path);
+  if (template) return { url: `${REPO}/main/files${template}`, type: TYPES.json, seconds: FIVE_MINUTES };
   // A published package never changes.
   if (PACKAGE.test(path)) return { url: REPO + path, type, seconds: YEAR };
   return null;

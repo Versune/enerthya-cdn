@@ -1,0 +1,27 @@
+{
+  "id": "n8n",
+  "name": "n8n",
+  "summary": "Workflow automation",
+  "description": "n8n's editor and workflow runner on port 5678, with its health endpoint at /healthz.",
+  "image": "n8nio/n8n:1.70.3",
+  "port": 5678,
+  "healthcheckPath": "/healthz",
+  "docsUrl": "https://docs.n8n.io/hosting/installation/docker/",
+  "dataPaths": ["/home/node/.n8n"],
+  "caveat": "Workflows and the encryption key are kept in a volume across deployments. The panel does not back that volume up.",
+  "variables": [
+    {
+      "key": "N8N_SECURE_COOKIE",
+      "label": "Secure cookie",
+      "help": "Keep false while the panel serves the app over plain HTTP; set true once a TLS domain fronts it.",
+      "required": false,
+      "defaultValue": "false"
+    },
+    {
+      "key": "GENERIC_TIMEZONE",
+      "label": "Timezone",
+      "required": false,
+      "defaultValue": "UTC"
+    }
+  ]
+}

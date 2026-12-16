@@ -1,0 +1,13 @@
+{
+  "id": "uptime-kuma",
+  "name": "Uptime Kuma",
+  "summary": "Self-hosted uptime monitoring",
+  "description": "Monitors HTTP endpoints, TCP ports and DNS records, and reports from its own dashboard on port 3001.",
+  "image": "louislam/uptime-kuma:1",
+  "port": 3001,
+  "healthcheckPath": "/api/entry-page",
+  "docsUrl": "https://github.com/louislam/uptime-kuma/wiki",
+  "dataPaths": ["/app/data"],
+  "caveat": "Its data is kept in a volume across deployments. The panel does not back that volume up.",
+  "variables": []
+}

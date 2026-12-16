@@ -1,0 +1,12 @@
+{
+  "id": "nginx",
+  "name": "NGINX",
+  "summary": "Static file server",
+  "description": "The official NGINX image serving its default page on port 80. A working HTTP endpoint for checking the deploy path, DNS and TLS before a real application replaces it.",
+  "image": "nginx:1.27-alpine",
+  "port": 80,
+  "healthcheckPath": "/",
+  "docsUrl": "https://hub.docker.com/_/nginx",
+  "dataPaths": [],
+  "variables": []
+}
