@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.12.0",
+    "published": "2026-12-17T06:29:44Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.12.0",
+    "notes": "## [1.12.0](https://github.com/Versune/enerthya-host/compare/v1.11.0...v1.12.0) (2026-12-17)\n\n\n### Features\n\n* **web:** open panel actions in dialog screens ([#318](https://github.com/Versune/enerthya-host/issues/318)) ([47c539d](https://github.com/Versune/enerthya-host/commit/47c539d1887887db9654c51cf836f7f1f72ca3d9))"
+  },
+  {
     "version": "1.11.0",
     "published": "2026-12-17T04:44:41Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.11.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-17T03:09:46Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.10.0",
     "notes": "## [1.10.0](https://github.com/Versune/enerthya-host/compare/v1.9.0...v1.10.0) (2026-12-17)\n\n\n### Features\n\n* scheduled app tasks, MySQL/MariaDB, multi-provider webhooks and catalog growth ([#314](https://github.com/Versune/enerthya-host/issues/314)) ([ff7fb12](https://github.com/Versune/enerthya-host/commit/ff7fb12c0027c9f6da3aefe691c6cfd83118672b))\n* verified backups of application data folders ([#313](https://github.com/Versune/enerthya-host/issues/313)) ([8b07c62](https://github.com/Versune/enerthya-host/commit/8b07c62e5829fc83eb337f7b705b252af0ba61f8))"
-  },
-  {
-    "version": "1.9.0",
-    "published": "2026-12-17T00:49:58Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.9.0",
-    "notes": "## [1.9.0](https://github.com/Versune/enerthya-host/compare/v1.8.0...v1.9.0) (2026-12-17)\n\n\n### Features\n\n* **web:** group sidebar navigation and default the panel to dark ([#309](https://github.com/Versune/enerthya-host/issues/309)) ([c7a1812](https://github.com/Versune/enerthya-host/commit/c7a18125544fdb80d5072563313473e1a9ed3589))\n\n\n### Bug Fixes\n\n* **web:** keep the grouped nav compact on mobile and update shell e2e ([#311](https://github.com/Versune/enerthya-host/issues/311)) ([84b15c6](https://github.com/Versune/enerthya-host/commit/84b15c66ad1ef7b762ca2eae8d45f16de04d0cc0))"
   }
 ]
