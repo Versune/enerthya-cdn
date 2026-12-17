@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.12.1",
+    "published": "2026-12-17T17:04:37Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.12.1",
+    "notes": "## [1.12.1](https://github.com/Versune/enerthya-host/compare/v1.12.0...v1.12.1) (2026-12-17)\n\n\n### Bug Fixes\n\n* lock the local server and read its runtime from the worker ([#320](https://github.com/Versune/enerthya-host/issues/320)) ([9e75194](https://github.com/Versune/enerthya-host/commit/9e751946a0d4b3988c5c5e35707929bcd3202c1f))"
+  },
+  {
     "version": "1.12.0",
     "published": "2026-12-17T06:29:44Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.12.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-17T04:44:41Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.11.0",
     "notes": "## [1.11.0](https://github.com/Versune/enerthya-host/compare/v1.10.0...v1.11.0) (2026-12-17)\n\n\n### Features\n\n* registry credentials, disk alerts, runtime log search and more templates ([#316](https://github.com/Versune/enerthya-host/issues/316)) ([4010844](https://github.com/Versune/enerthya-host/commit/4010844718575d10312d1163f52ba6243bd5c999))"
-  },
-  {
-    "version": "1.10.0",
-    "published": "2026-12-17T03:09:46Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.10.0",
-    "notes": "## [1.10.0](https://github.com/Versune/enerthya-host/compare/v1.9.0...v1.10.0) (2026-12-17)\n\n\n### Features\n\n* scheduled app tasks, MySQL/MariaDB, multi-provider webhooks and catalog growth ([#314](https://github.com/Versune/enerthya-host/issues/314)) ([ff7fb12](https://github.com/Versune/enerthya-host/commit/ff7fb12c0027c9f6da3aefe691c6cfd83118672b))\n* verified backups of application data folders ([#313](https://github.com/Versune/enerthya-host/issues/313)) ([8b07c62](https://github.com/Versune/enerthya-host/commit/8b07c62e5829fc83eb337f7b705b252af0ba61f8))"
   }
 ]
