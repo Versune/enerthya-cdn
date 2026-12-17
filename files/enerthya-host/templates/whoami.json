@@ -1,0 +1,12 @@
+{
+  "id": "whoami",
+  "name": "Whoami",
+  "summary": "HTTP request inspector",
+  "description": "Echoes the request headers and connection details it receives on port 80 — a small target for checking domains, TLS and proxy routing.",
+  "image": "traefik/whoami:v1.11",
+  "port": 80,
+  "healthcheckPath": "/",
+  "docsUrl": "https://github.com/traefik/whoami",
+  "dataPaths": [],
+  "variables": []
+}

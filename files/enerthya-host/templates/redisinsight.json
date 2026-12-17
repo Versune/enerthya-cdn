@@ -1,0 +1,15 @@
+{
+  "id": "redisinsight",
+  "name": "RedisInsight",
+  "summary": "Redis and Valkey GUI",
+  "description": "A desktop-grade browser for Redis databases, listening on port 5540 with its health endpoint at /api/health.",
+  "image": "redis/redisinsight:2.64.0",
+  "port": 5540,
+  "healthcheckPath": "/api/health",
+  "docsUrl": "https://redis.io/docs/latest/operate/redisinsight/install/",
+  "dataPaths": [
+    "/data"
+  ],
+  "caveat": "Connection profiles and settings are kept in a volume across deployments. The panel does not back that volume up.",
+  "variables": []
+}
