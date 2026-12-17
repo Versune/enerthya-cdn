@@ -28,7 +28,7 @@ sudo bash install.sh --with-runtime
 | `/enerthya-host/templates` | the service-template catalog |
 | `/enerthya-host/templates/<id>.json` | one template |
 
-Any other address is a 404. The catalog is what the panel reads: NGINX, Uptime Kuma, Grafana, n8n, Adminer, code-server, Gitea, Meilisearch and Vaultwarden. Each template lists the environment variables the panel can store, at most thirty-two.
+Any other address is a 404. The catalog is what the panel reads: NGINX, Uptime Kuma, Grafana, n8n, Adminer, code-server, Gitea, Meilisearch, Vaultwarden, Forgejo, Mailpit and IT Tools (twelve templates). Each template lists the environment variables the panel can store, at most thirty-two.
 
 ## How it works
 

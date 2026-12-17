@@ -1,0 +1,12 @@
+{
+  "id": "it-tools",
+  "name": "IT Tools",
+  "summary": "Developer utilities in the browser",
+  "description": "A collection of developer tools — encoders, converters, generators — served on port 80.",
+  "image": "corentinth/it-tools:2024.10.22-7ca5933",
+  "port": 80,
+  "healthcheckPath": "/",
+  "docsUrl": "https://github.com/CorentinTh/it-tools",
+  "dataPaths": [],
+  "variables": []
+}

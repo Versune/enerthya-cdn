@@ -1,0 +1,15 @@
+{
+  "id": "forgejo",
+  "name": "Forgejo",
+  "summary": "Community Git forge",
+  "description": "A self-hosted Git forge with issues, pull requests and releases, listening on port 3000 and answering its health endpoint at /api/healthz.",
+  "image": "codeberg.org/forgejo/forgejo:9",
+  "port": 3000,
+  "healthcheckPath": "/api/healthz",
+  "docsUrl": "https://forgejo.org/docs/latest/admin/installation-docker/",
+  "dataPaths": [
+    "/data"
+  ],
+  "caveat": "Repositories and configuration are kept in a volume across deployments. The panel does not back that volume up.",
+  "variables": []
+}
