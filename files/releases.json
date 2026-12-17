@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.13.0",
+    "published": "2026-12-17T18:50:30Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.13.0",
+    "notes": "## [1.13.0](https://github.com/Versune/enerthya-host/compare/v1.12.1...v1.13.0) (2026-12-17)\n\n\n### Features\n\n* **cli:** add the enerthya-host companion CLI and panel login ([#322](https://github.com/Versune/enerthya-host/issues/322)) ([25292b6](https://github.com/Versune/enerthya-host/commit/25292b65784f956e1560c530cc0cdb7966a69cf5))"
+  },
+  {
     "version": "1.12.1",
     "published": "2026-12-17T17:04:37Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.12.1",
@@ -10,11 +16,5 @@
     "published": "2026-12-17T06:29:44Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.12.0",
     "notes": "## [1.12.0](https://github.com/Versune/enerthya-host/compare/v1.11.0...v1.12.0) (2026-12-17)\n\n\n### Features\n\n* **web:** open panel actions in dialog screens ([#318](https://github.com/Versune/enerthya-host/issues/318)) ([47c539d](https://github.com/Versune/enerthya-host/commit/47c539d1887887db9654c51cf836f7f1f72ca3d9))"
-  },
-  {
-    "version": "1.11.0",
-    "published": "2026-12-17T04:44:41Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.11.0",
-    "notes": "## [1.11.0](https://github.com/Versune/enerthya-host/compare/v1.10.0...v1.11.0) (2026-12-17)\n\n\n### Features\n\n* registry credentials, disk alerts, runtime log search and more templates ([#316](https://github.com/Versune/enerthya-host/issues/316)) ([4010844](https://github.com/Versune/enerthya-host/commit/4010844718575d10312d1163f52ba6243bd5c999))"
   }
 ]
