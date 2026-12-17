@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.9.0",
+    "published": "2026-12-17T00:49:58Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.9.0",
+    "notes": "## [1.9.0](https://github.com/Versune/enerthya-host/compare/v1.8.0...v1.9.0) (2026-12-17)\n\n\n### Features\n\n* **web:** group sidebar navigation and default the panel to dark ([#309](https://github.com/Versune/enerthya-host/issues/309)) ([c7a1812](https://github.com/Versune/enerthya-host/commit/c7a18125544fdb80d5072563313473e1a9ed3589))\n\n\n### Bug Fixes\n\n* **web:** keep the grouped nav compact on mobile and update shell e2e ([#311](https://github.com/Versune/enerthya-host/issues/311)) ([84b15c6](https://github.com/Versune/enerthya-host/commit/84b15c66ad1ef7b762ca2eae8d45f16de04d0cc0))"
+  },
+  {
     "version": "1.8.0",
     "published": "2026-12-16T20:09:27Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.8.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-16T17:50:50Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.7.0",
     "notes": "## [1.7.0](https://github.com/Versune/enerthya-host/compare/v1.6.0...v1.7.0) (2026-12-16)\n\n\n### Features\n\n* **worker:** prune images of removed applications in the orphan sweep ([#305](https://github.com/Versune/enerthya-host/issues/305)) ([deb8519](https://github.com/Versune/enerthya-host/commit/deb8519799a8d4704fb175fa2c4406561e11fb70))\n\n\n### Bug Fixes\n\n* report log stream drops and release follower slots on end ([#302](https://github.com/Versune/enerthya-host/issues/302)) ([edf5c09](https://github.com/Versune/enerthya-host/commit/edf5c097417b1befa26661b737e81a6e195c2942))"
-  },
-  {
-    "version": "1.6.0",
-    "published": "2026-12-15T22:20:40Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.6.0",
-    "notes": "## [1.6.0](https://github.com/Versune/enerthya-host/compare/v1.5.1...v1.6.0) (2026-12-15)\n\n\n### Features\n\n* keep seven days of CPU and memory for remote servers ([#290](https://github.com/Versune/enerthya-host/issues/290)) ([6890ed5](https://github.com/Versune/enerthya-host/commit/6890ed51ec06332b29e48f429aaa83675691ccd6))\n* pull the panel image CI tested instead of building it on the host ([#293](https://github.com/Versune/enerthya-host/issues/293)) ([f08b9f8](https://github.com/Versune/enerthya-host/commit/f08b9f88de375fc632b276de047a969745da3bf4))\n* read a remote server's CPU, memory, disk and uptime ([#286](https://github.com/Versune/enerthya-host/issues/286)) ([433774d](https://github.com/Versune/enerthya-host/commit/433774d65746a499f7871a7a34951946c6147d5d))\n* refuse a remote deployment when the server is out of disk ([#291](https://github.com/Versune/enerthya-host/issues/291)) ([0efd0de](https://github.com/Versune/enerthya-host/commit/0efd0de34071dacee5a7249149a6731516ad45b9))\n* run managed Postgres on a remote server ([#292](https://github.com/Versune/enerthya-host/issues/292)) ([3e97288](https://github.com/Versune/enerthya-host/commit/3e97288ac630de9f46d41e7962ab566a5f421c4d))\n* sweep orphaned containers on remote servers too ([#287](https://github.com/Versune/enerthya-host/issues/287)) ([2238324](https://github.com/Versune/enerthya-host/commit/223832428ca49f366d98919d93544a4f54e020fa))"
   }
 ]
