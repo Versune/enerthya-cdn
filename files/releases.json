@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.11.0",
+    "published": "2026-12-17T04:44:41Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.11.0",
+    "notes": "## [1.11.0](https://github.com/Versune/enerthya-host/compare/v1.10.0...v1.11.0) (2026-12-17)\n\n\n### Features\n\n* registry credentials, disk alerts, runtime log search and more templates ([#316](https://github.com/Versune/enerthya-host/issues/316)) ([4010844](https://github.com/Versune/enerthya-host/commit/4010844718575d10312d1163f52ba6243bd5c999))"
+  },
+  {
     "version": "1.10.0",
     "published": "2026-12-17T03:09:46Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.10.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-17T00:49:58Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.9.0",
     "notes": "## [1.9.0](https://github.com/Versune/enerthya-host/compare/v1.8.0...v1.9.0) (2026-12-17)\n\n\n### Features\n\n* **web:** group sidebar navigation and default the panel to dark ([#309](https://github.com/Versune/enerthya-host/issues/309)) ([c7a1812](https://github.com/Versune/enerthya-host/commit/c7a18125544fdb80d5072563313473e1a9ed3589))\n\n\n### Bug Fixes\n\n* **web:** keep the grouped nav compact on mobile and update shell e2e ([#311](https://github.com/Versune/enerthya-host/issues/311)) ([84b15c6](https://github.com/Versune/enerthya-host/commit/84b15c66ad1ef7b762ca2eae8d45f16de04d0cc0))"
-  },
-  {
-    "version": "1.8.0",
-    "published": "2026-12-16T20:09:27Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.8.0",
-    "notes": "## [1.8.0](https://github.com/Versune/enerthya-host/compare/v1.7.0...v1.8.0) (2026-12-16)\n\n\n### Features\n\n* read the service-template catalog from the CDN ([#307](https://github.com/Versune/enerthya-host/issues/307)) ([a7e9ddb](https://github.com/Versune/enerthya-host/commit/a7e9ddb5043a593472bc0263199cb05ac3368ceb))"
   }
 ]
