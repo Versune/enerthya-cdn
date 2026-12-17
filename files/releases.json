@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.10.0",
+    "published": "2026-12-17T03:09:46Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.10.0",
+    "notes": "## [1.10.0](https://github.com/Versune/enerthya-host/compare/v1.9.0...v1.10.0) (2026-12-17)\n\n\n### Features\n\n* scheduled app tasks, MySQL/MariaDB, multi-provider webhooks and catalog growth ([#314](https://github.com/Versune/enerthya-host/issues/314)) ([ff7fb12](https://github.com/Versune/enerthya-host/commit/ff7fb12c0027c9f6da3aefe691c6cfd83118672b))\n* verified backups of application data folders ([#313](https://github.com/Versune/enerthya-host/issues/313)) ([8b07c62](https://github.com/Versune/enerthya-host/commit/8b07c62e5829fc83eb337f7b705b252af0ba61f8))"
+  },
+  {
     "version": "1.9.0",
     "published": "2026-12-17T00:49:58Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.9.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-16T20:09:27Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.8.0",
     "notes": "## [1.8.0](https://github.com/Versune/enerthya-host/compare/v1.7.0...v1.8.0) (2026-12-16)\n\n\n### Features\n\n* read the service-template catalog from the CDN ([#307](https://github.com/Versune/enerthya-host/issues/307)) ([a7e9ddb](https://github.com/Versune/enerthya-host/commit/a7e9ddb5043a593472bc0263199cb05ac3368ceb))"
-  },
-  {
-    "version": "1.7.0",
-    "published": "2026-12-16T17:50:50Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.7.0",
-    "notes": "## [1.7.0](https://github.com/Versune/enerthya-host/compare/v1.6.0...v1.7.0) (2026-12-16)\n\n\n### Features\n\n* **worker:** prune images of removed applications in the orphan sweep ([#305](https://github.com/Versune/enerthya-host/issues/305)) ([deb8519](https://github.com/Versune/enerthya-host/commit/deb8519799a8d4704fb175fa2c4406561e11fb70))\n\n\n### Bug Fixes\n\n* report log stream drops and release follower slots on end ([#302](https://github.com/Versune/enerthya-host/issues/302)) ([edf5c09](https://github.com/Versune/enerthya-host/commit/edf5c097417b1befa26661b737e81a6e195c2942))"
   }
 ]
