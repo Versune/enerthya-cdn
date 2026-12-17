@@ -1,8 +1,8 @@
 {
   "enerthya-host": {
-    "version": "1.13.0",
-    "published": "2026-12-17T18:50:30Z",
-    "package": "https://cdn.enerthya.website/packages/v1.13.0/enerthya-host-v1.13.0.tar.gz",
-    "sha256": "6c18e95757385bd5a24f82302c6ec2d85c13122e93e64e98f17b059c328e066a"
+    "version": "1.14.0",
+    "published": "2026-12-17T22:01:12Z",
+    "package": "https://cdn.enerthya.website/packages/v1.14.0/enerthya-host-v1.14.0.tar.gz",
+    "sha256": "5fd089d0a3eb0a489b69340e5e3594e765857923d6f6f550c83832c193b5db04"
   }
 }
