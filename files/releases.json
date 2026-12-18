@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.15.1",
+    "published": "2026-12-18T20:31:16Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.15.1",
+    "notes": "## [1.15.1](https://github.com/Versune/enerthya-host/compare/v1.15.0...v1.15.1) (2026-12-18)\n\n\n### Bug Fixes\n\n* keep deployment and backup status current and prune expired logs ([#330](https://github.com/Versune/enerthya-host/issues/330)) ([f3c772a](https://github.com/Versune/enerthya-host/commit/f3c772aca230ae4f8cbb62972227de7d18c525ff))"
+  },
+  {
     "version": "1.15.0",
     "published": "2026-12-18T00:16:40Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.15.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-17T22:01:12Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.14.0",
     "notes": "## [1.14.0](https://github.com/Versune/enerthya-host/compare/v1.13.0...v1.14.0) (2026-12-17)\n\n\n### Features\n\n* **installer:** match Hermes-style output and add optional CLI ([#324](https://github.com/Versune/enerthya-host/issues/324)) ([4ee7f69](https://github.com/Versune/enerthya-host/commit/4ee7f696dfa4f9d31eda0478e1d37282e6d28a01))\n* **installer:** use gum for styled output and emoji ([#326](https://github.com/Versune/enerthya-host/issues/326)) ([01859ab](https://github.com/Versune/enerthya-host/commit/01859abf5414549fd54d6720ce3d5f16cae88ace))"
-  },
-  {
-    "version": "1.13.0",
-    "published": "2026-12-17T18:50:30Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.13.0",
-    "notes": "## [1.13.0](https://github.com/Versune/enerthya-host/compare/v1.12.1...v1.13.0) (2026-12-17)\n\n\n### Features\n\n* **cli:** add the enerthya-host companion CLI and panel login ([#322](https://github.com/Versune/enerthya-host/issues/322)) ([25292b6](https://github.com/Versune/enerthya-host/commit/25292b65784f956e1560c530cc0cdb7966a69cf5))"
   }
 ]
