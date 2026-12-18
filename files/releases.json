@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.15.0",
+    "published": "2026-12-18T00:16:40Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.15.0",
+    "notes": "## [1.15.0](https://github.com/Versune/enerthya-host/compare/v1.14.0...v1.15.0) (2026-12-18)\n\n\n### Features\n\n* **panel:** warn the install owner when a newer release exists ([#328](https://github.com/Versune/enerthya-host/issues/328)) ([b9ee9da](https://github.com/Versune/enerthya-host/commit/b9ee9dad8c178b63cc97e2314933797002735e9e))\n\n\n### Bug Fixes\n\n* **installer:** install the CLI by default ([12da9cd](https://github.com/Versune/enerthya-host/commit/12da9cd141f2fea8752b7b0a86d10e0a75da9c5f))"
+  },
+  {
     "version": "1.14.0",
     "published": "2026-12-17T22:01:12Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.14.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-17T18:50:30Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.13.0",
     "notes": "## [1.13.0](https://github.com/Versune/enerthya-host/compare/v1.12.1...v1.13.0) (2026-12-17)\n\n\n### Features\n\n* **cli:** add the enerthya-host companion CLI and panel login ([#322](https://github.com/Versune/enerthya-host/issues/322)) ([25292b6](https://github.com/Versune/enerthya-host/commit/25292b65784f956e1560c530cc0cdb7966a69cf5))"
-  },
-  {
-    "version": "1.12.1",
-    "published": "2026-12-17T17:04:37Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.12.1",
-    "notes": "## [1.12.1](https://github.com/Versune/enerthya-host/compare/v1.12.0...v1.12.1) (2026-12-17)\n\n\n### Bug Fixes\n\n* lock the local server and read its runtime from the worker ([#320](https://github.com/Versune/enerthya-host/issues/320)) ([9e75194](https://github.com/Versune/enerthya-host/commit/9e751946a0d4b3988c5c5e35707929bcd3202c1f))"
   }
 ]
