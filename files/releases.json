@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.15.3",
+    "published": "2026-12-19T22:06:00Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.15.3",
+    "notes": "## [1.15.3](https://github.com/Versune/enerthya-host/compare/v1.15.2...v1.15.3) (2026-12-19)\n\n\n### Bug Fixes\n\n* **smtp:** treat an empty ENERTHYA_SMTP_SECURE as unset ([#341](https://github.com/Versune/enerthya-host/issues/341)) ([24c82ab](https://github.com/Versune/enerthya-host/commit/24c82abc6aeff19ca5557203deed4ae6be635935))"
+  },
+  {
     "version": "1.15.2",
     "published": "2026-12-19T02:45:08Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.15.2",
@@ -10,11 +16,5 @@
     "published": "2026-12-18T20:31:16Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.15.1",
     "notes": "## ⚠️ Antes de atualizar: logs de deploy antigos serão apagados\n\nEsta versão corrige a limpeza automática de logs, que não estava funcionando. Assim que o painel iniciar após a atualização, os logs de deploy fora do prazo de retenção serão apagados. O prazo padrão é de 7 dias, mesmo que você nunca tenha configurado nada. O histórico de deploys continua, mas o texto dos logs não pode ser recuperado pelo painel.\n\n**Para manter os logs:** se você usa uma versão da 1.10 à 1.15.0, defina a retenção como `0` em cada aplicação antes de atualizar. Em versões anteriores à 1.10 essa opção não existe, então faça antes uma cópia do banco de dados do painel.\n\n## Corrigido\n\n- Deploys e backups concluídos não ficam mais presos em \"Building\", \"Queued\" ou \"running\" até recarregar a página.\n\n---\n\n## [1.15.1](https://github.com/Versune/enerthya-host/compare/v1.15.0...v1.15.1) (2026-12-18)\n\n\n### Bug Fixes\n\n* keep deployment and backup status current and prune expired logs ([#330](https://github.com/Versune/enerthya-host/issues/330)) ([f3c772a](https://github.com/Versune/enerthya-host/commit/f3c772aca230ae4f8cbb62972227de7d18c525ff))\n"
-  },
-  {
-    "version": "1.15.0",
-    "published": "2026-12-18T00:16:40Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.15.0",
-    "notes": "## [1.15.0](https://github.com/Versune/enerthya-host/compare/v1.14.0...v1.15.0) (2026-12-18)\n\n\n### Features\n\n* **panel:** warn the install owner when a newer release exists ([#328](https://github.com/Versune/enerthya-host/issues/328)) ([b9ee9da](https://github.com/Versune/enerthya-host/commit/b9ee9dad8c178b63cc97e2314933797002735e9e))\n\n\n### Bug Fixes\n\n* **installer:** install the CLI by default ([12da9cd](https://github.com/Versune/enerthya-host/commit/12da9cd141f2fea8752b7b0a86d10e0a75da9c5f))"
   }
 ]
