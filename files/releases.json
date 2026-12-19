@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.15.2",
+    "published": "2026-12-19T02:45:08Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.15.2",
+    "notes": "## [1.15.2](https://github.com/Versune/enerthya-host/compare/v1.15.1...v1.15.2) (2026-12-19)\n\n\n### Bug Fixes\n\n* delete uploaded backup objects when the success row cannot be persisted ([#338](https://github.com/Versune/enerthya-host/issues/338)) ([b3bdd6c](https://github.com/Versune/enerthya-host/commit/b3bdd6c4e24f672ab23d57fed320fc586348922e))"
+  },
+  {
     "version": "1.15.1",
     "published": "2026-12-18T20:31:16Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.15.1",
@@ -10,11 +16,5 @@
     "published": "2026-12-18T00:16:40Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.15.0",
     "notes": "## [1.15.0](https://github.com/Versune/enerthya-host/compare/v1.14.0...v1.15.0) (2026-12-18)\n\n\n### Features\n\n* **panel:** warn the install owner when a newer release exists ([#328](https://github.com/Versune/enerthya-host/issues/328)) ([b9ee9da](https://github.com/Versune/enerthya-host/commit/b9ee9dad8c178b63cc97e2314933797002735e9e))\n\n\n### Bug Fixes\n\n* **installer:** install the CLI by default ([12da9cd](https://github.com/Versune/enerthya-host/commit/12da9cd141f2fea8752b7b0a86d10e0a75da9c5f))"
-  },
-  {
-    "version": "1.14.0",
-    "published": "2026-12-17T22:01:12Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.14.0",
-    "notes": "## [1.14.0](https://github.com/Versune/enerthya-host/compare/v1.13.0...v1.14.0) (2026-12-17)\n\n\n### Features\n\n* **installer:** match Hermes-style output and add optional CLI ([#324](https://github.com/Versune/enerthya-host/issues/324)) ([4ee7f69](https://github.com/Versune/enerthya-host/commit/4ee7f696dfa4f9d31eda0478e1d37282e6d28a01))\n* **installer:** use gum for styled output and emoji ([#326](https://github.com/Versune/enerthya-host/issues/326)) ([01859ab](https://github.com/Versune/enerthya-host/commit/01859abf5414549fd54d6720ce3d5f16cae88ace))"
   }
 ]
