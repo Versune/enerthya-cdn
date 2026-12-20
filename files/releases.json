@@ -1,20 +1,20 @@
 [
   {
+    "version": "1.29.0",
+    "published": "2026-12-20T19:37:29Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.29.0",
+    "notes": "## [1.29.0](https://github.com/Versune/enerthya-host/compare/v1.28.0...v1.29.0) (2026-12-20)\n\n\n### Features\n\n* **console:** link the server on deployment details ([f601fd1](https://github.com/Versune/enerthya-host/commit/f601fd1736b0a79f5f1565d9152d7dbee8107e4e))"
+  },
+  {
+    "version": "1.28.0",
+    "published": "2026-12-20T19:22:02Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.28.0",
+    "notes": "## [1.28.0](https://github.com/Versune/enerthya-host/compare/v1.27.0...v1.28.0) (2026-12-20)\n\n\n### Features\n\n* **cli:** require --confirm for restore-backup ([278368d](https://github.com/Versune/enerthya-host/commit/278368d6ad611f989d4166e929095ef279726cb7))\n* **mcp:** require confirm for restore_application_backup ([e556cba](https://github.com/Versune/enerthya-host/commit/e556cba64dcda9532602766839598140d9d9f5b5))"
+  },
+  {
     "version": "1.27.0",
     "published": "2026-12-20T18:21:50Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.27.0",
     "notes": "## [1.27.0](https://github.com/Versune/enerthya-host/compare/v1.26.0...v1.27.0) (2026-12-20)\n\n\n### Features\n\n* **deployments:** filter the history by server ([e3f8070](https://github.com/Versune/enerthya-host/commit/e3f80702c3a1ef09b770d7c0016c2f5ff6254ed5))"
-  },
-  {
-    "version": "1.26.0",
-    "published": "2026-12-20T17:38:42Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.26.0",
-    "notes": "## [1.26.0](https://github.com/Versune/enerthya-host/compare/v1.25.0...v1.26.0) (2026-12-20)\n\n\n### Features\n\n* **console:** add a server page with its applications and deployments ([f199906](https://github.com/Versune/enerthya-host/commit/f1999067b6de9b03440247128b8e696c12db860f))\n* **console:** link servers to their detail page ([84184c8](https://github.com/Versune/enerthya-host/commit/84184c883402851d63dd818b260000404d6045b8))"
-  },
-  {
-    "version": "1.25.0",
-    "published": "2026-12-20T17:21:57Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.25.0",
-    "notes": "## [1.25.0](https://github.com/Versune/enerthya-host/compare/v1.24.0...v1.25.0) (2026-12-20)\n\n\n### Features\n\n* **templates:** add the catalog generated for the CDN ([8fe545c](https://github.com/Versune/enerthya-host/commit/8fe545cd8f8c8520e584b33966ef284ae6d74094))"
   }
 ]
