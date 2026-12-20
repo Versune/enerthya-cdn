@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.22.0",
+    "published": "2026-12-20T16:00:08Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.22.0",
+    "notes": "## [1.22.0](https://github.com/Versune/enerthya-host/compare/v1.21.1...v1.22.0) (2026-12-20)\n\n\n### Features\n\n* **members:** allow members to deploy and roll back ([11e3e19](https://github.com/Versune/enerthya-host/commit/11e3e191dcb1a1ff9842eee8b715cda8b638b1e6))"
+  },
+  {
     "version": "1.21.1",
     "published": "2026-12-20T14:55:55Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.21.1",
@@ -10,11 +16,5 @@
     "published": "2026-12-20T14:38:50Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.21.0",
     "notes": "## [1.21.0](https://github.com/Versune/enerthya-host/compare/v1.20.0...v1.21.0) (2026-12-20)\n\n\n### Features\n\n* **cli:** add restore-backup for one backup ([2803640](https://github.com/Versune/enerthya-host/commit/2803640a9cac359338d35e77d2a159e7e48d2445))\n* **mcp:** queue an application backup restore ([38de40c](https://github.com/Versune/enerthya-host/commit/38de40ca5f129bf9c9528b618287c90e04b5f2fc))"
-  },
-  {
-    "version": "1.20.0",
-    "published": "2026-12-20T08:29:27Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.20.0",
-    "notes": "## [1.20.0](https://github.com/Versune/enerthya-host/compare/v1.19.0...v1.20.0) (2026-12-20)\n\n\n### Features\n\n* **cli:** add app-backups for one application ([f375edf](https://github.com/Versune/enerthya-host/commit/f375edf4131f03d2441bccea8a985181a4a90c44))"
   }
 ]
