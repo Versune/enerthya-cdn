@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.18.0",
+    "published": "2026-12-20T07:41:29Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.18.0",
+    "notes": "## [1.18.0](https://github.com/Versune/enerthya-host/compare/v1.17.0...v1.18.0) (2026-12-20)\n\n\n### Features\n\n* **logs:** stream one Compose service at a time ([#357](https://github.com/Versune/enerthya-host/issues/357)) ([66232f0](https://github.com/Versune/enerthya-host/commit/66232f0f3fb3b54abbd07ac58aa161c31c76a48f))"
+  },
+  {
     "version": "1.17.0",
     "published": "2026-12-20T07:28:04Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.17.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-20T07:08:07Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.16.2",
     "notes": "## [1.16.2](https://github.com/Versune/enerthya-host/compare/v1.16.1...v1.16.2) (2026-12-20)\n\n\n### Bug Fixes\n\n* **install:** dump the database before migrations and restore it on rollback ([#353](https://github.com/Versune/enerthya-host/issues/353)) ([81018bc](https://github.com/Versune/enerthya-host/commit/81018bcd2a732accc0de6ee9c2e20ba6d94686f4))"
-  },
-  {
-    "version": "1.16.1",
-    "published": "2026-12-20T06:08:36Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.16.1",
-    "notes": "## [1.16.1](https://github.com/Versune/enerthya-host/compare/v1.16.0...v1.16.1) (2026-12-20)\n\n\n### Miscellaneous Chores\n\n* forward the remaining worker knobs and drop the unused state helper (#352) ([71aeb27](https://github.com/Versune/enerthya-host/commit/71aeb27))\n"
   }
 ]
