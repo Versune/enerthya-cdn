@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.21.0",
+    "published": "2026-12-20T14:38:50Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.21.0",
+    "notes": "## [1.21.0](https://github.com/Versune/enerthya-host/compare/v1.20.0...v1.21.0) (2026-12-20)\n\n\n### Features\n\n* **cli:** add restore-backup for one backup ([2803640](https://github.com/Versune/enerthya-host/commit/2803640a9cac359338d35e77d2a159e7e48d2445))\n* **mcp:** queue an application backup restore ([38de40c](https://github.com/Versune/enerthya-host/commit/38de40ca5f129bf9c9528b618287c90e04b5f2fc))"
+  },
+  {
     "version": "1.20.0",
     "published": "2026-12-20T08:29:27Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.20.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-20T08:07:41Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.19.0",
     "notes": "## [1.19.0](https://github.com/Versune/enerthya-host/compare/v1.18.0...v1.19.0) (2026-12-20)\n\n\n### Features\n\n* **mcp:** list application backups and document the recovery checklist ([#359](https://github.com/Versune/enerthya-host/issues/359)) ([0550cf7](https://github.com/Versune/enerthya-host/commit/0550cf761b032a9a7fdacb29b3ad3e9c8a4182dd))"
-  },
-  {
-    "version": "1.18.0",
-    "published": "2026-12-20T07:41:29Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.18.0",
-    "notes": "## [1.18.0](https://github.com/Versune/enerthya-host/compare/v1.17.0...v1.18.0) (2026-12-20)\n\n\n### Features\n\n* **logs:** stream one Compose service at a time ([#357](https://github.com/Versune/enerthya-host/issues/357)) ([66232f0](https://github.com/Versune/enerthya-host/commit/66232f0f3fb3b54abbd07ac58aa161c31c76a48f))"
   }
 ]
