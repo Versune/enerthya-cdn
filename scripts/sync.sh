@@ -74,6 +74,13 @@ jq --arg cdn "$CDN" --arg sum "${SUM%% *}" '.[0] | {
 jq '[.[] | {version: (.tag_name | ltrimstr("v")), published: .published_at, url: .html_url, notes: .body}]' \
   "$TMP/releases.json" >files/releases.json
 
+# ---- templates ----------------------------------------------------------
+# The catalog is generated from the main repo's SERVICE_TEMPLATES and checked
+# in there; the CDN publishes it as index.json plus one file per template.
+gh api -H 'Accept: application/vnd.github.raw' \
+  "repos/$SOURCE/contents/catalog/templates.json?ref=$LATEST" >"$TMP/templates.json"
+node scripts/sync-templates.mjs "$TMP/templates.json" files/enerthya-host/templates
+
 git add files
 if git diff --cached --quiet; then
   echo "files: nothing new"
