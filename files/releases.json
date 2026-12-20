@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.20.0",
+    "published": "2026-12-20T08:29:27Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.20.0",
+    "notes": "## [1.20.0](https://github.com/Versune/enerthya-host/compare/v1.19.0...v1.20.0) (2026-12-20)\n\n\n### Features\n\n* **cli:** add app-backups for one application ([f375edf](https://github.com/Versune/enerthya-host/commit/f375edf4131f03d2441bccea8a985181a4a90c44))"
+  },
+  {
     "version": "1.19.0",
     "published": "2026-12-20T08:07:41Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.19.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-20T07:41:29Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.18.0",
     "notes": "## [1.18.0](https://github.com/Versune/enerthya-host/compare/v1.17.0...v1.18.0) (2026-12-20)\n\n\n### Features\n\n* **logs:** stream one Compose service at a time ([#357](https://github.com/Versune/enerthya-host/issues/357)) ([66232f0](https://github.com/Versune/enerthya-host/commit/66232f0f3fb3b54abbd07ac58aa161c31c76a48f))"
-  },
-  {
-    "version": "1.17.0",
-    "published": "2026-12-20T07:28:04Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.17.0",
-    "notes": "## [1.17.0](https://github.com/Versune/enerthya-host/compare/v1.16.2...v1.17.0) (2026-12-20)\n\n\n### Features\n\n* back up template data by default and export log matches ([#355](https://github.com/Versune/enerthya-host/issues/355)) ([6d604b2](https://github.com/Versune/enerthya-host/commit/6d604b272f0cf9f6ec053570aa26696d7318cd2b))"
   }
 ]
