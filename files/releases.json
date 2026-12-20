@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.16.1",
+    "published": "2026-12-20T06:08:36Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.16.1",
+    "notes": "## [1.16.1](https://github.com/Versune/enerthya-host/compare/v1.16.0...v1.16.1) (2026-12-20)\n\n\n### Miscellaneous Chores\n\n* forward the remaining worker knobs and drop the unused state helper (#352) ([71aeb27](https://github.com/Versune/enerthya-host/commit/71aeb27))\n"
+  },
+  {
     "version": "1.16.0",
     "published": "2026-12-20T05:14:21Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.16.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-19T22:06:00Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.15.3",
     "notes": "## [1.15.3](https://github.com/Versune/enerthya-host/compare/v1.15.2...v1.15.3) (2026-12-19)\n\n\n### Bug Fixes\n\n* **smtp:** treat an empty ENERTHYA_SMTP_SECURE as unset ([#341](https://github.com/Versune/enerthya-host/issues/341)) ([24c82ab](https://github.com/Versune/enerthya-host/commit/24c82abc6aeff19ca5557203deed4ae6be635935))"
-  },
-  {
-    "version": "1.15.2",
-    "published": "2026-12-19T02:45:08Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.15.2",
-    "notes": "## [1.15.2](https://github.com/Versune/enerthya-host/compare/v1.15.1...v1.15.2) (2026-12-19)\n\n\n### Bug Fixes\n\n* delete uploaded backup objects when the success row cannot be persisted ([#338](https://github.com/Versune/enerthya-host/issues/338)) ([b3bdd6c](https://github.com/Versune/enerthya-host/commit/b3bdd6c4e24f672ab23d57fed320fc586348922e))"
   }
 ]
