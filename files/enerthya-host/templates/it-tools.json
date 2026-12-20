@@ -6,7 +6,7 @@
   "image": "corentinth/it-tools:2024.10.22-7ca5933",
   "port": 80,
   "healthcheckPath": "/",
-  "docsUrl": "https://github.com/CorentinTh/it-tools",
   "dataPaths": [],
+  "docsUrl": "https://github.com/CorentinTh/it-tools",
   "variables": []
 }

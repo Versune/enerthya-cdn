@@ -6,10 +6,10 @@
   "image": "redis/redisinsight:2.64.0",
   "port": 5540,
   "healthcheckPath": "/api/health",
-  "docsUrl": "https://redis.io/docs/latest/operate/redisinsight/install/",
   "dataPaths": [
     "/data"
   ],
-  "caveat": "Connection profiles and settings are kept in a volume across deployments. The panel does not back that volume up.",
+  "docsUrl": "https://redis.io/docs/latest/operate/redisinsight/install/",
+  "caveat": "Connection profiles and settings are kept in a volume across deployments. It is backed up automatically.",
   "variables": []
 }

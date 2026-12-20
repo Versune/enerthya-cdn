@@ -6,7 +6,7 @@
   "image": "traefik/whoami:v1.11",
   "port": 80,
   "healthcheckPath": "/",
-  "docsUrl": "https://github.com/traefik/whoami",
   "dataPaths": [],
+  "docsUrl": "https://github.com/traefik/whoami",
   "variables": []
 }

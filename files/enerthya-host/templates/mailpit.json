@@ -6,7 +6,7 @@
   "image": "axllent/mailpit:v1.20.5",
   "port": 8025,
   "healthcheckPath": "/",
-  "docsUrl": "https://mailpit.axllent.org/docs/install/docker/",
   "dataPaths": [],
+  "docsUrl": "https://mailpit.axllent.org/docs/install/docker/",
   "variables": []
 }

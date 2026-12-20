@@ -6,7 +6,7 @@
   "image": "nginx:1.27-alpine",
   "port": 80,
   "healthcheckPath": "/",
-  "docsUrl": "https://hub.docker.com/_/nginx",
   "dataPaths": [],
+  "docsUrl": "https://hub.docker.com/_/nginx",
   "variables": []
 }

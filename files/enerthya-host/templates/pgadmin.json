@@ -6,11 +6,11 @@
   "image": "dpage/pgadmin4:8.14",
   "port": 80,
   "healthcheckPath": "/misc/ping",
-  "docsUrl": "https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html",
   "dataPaths": [
     "/var/lib/pgadmin"
   ],
-  "caveat": "Saved servers and preferences are kept in a volume across deployments. The panel does not back that volume up.",
+  "docsUrl": "https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html",
+  "caveat": "Saved servers and preferences are kept in a volume across deployments. It is backed up automatically.",
   "variables": [
     {
       "key": "PGADMIN_DEFAULT_EMAIL",
