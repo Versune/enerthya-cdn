@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.21.1",
+    "published": "2026-12-20T14:55:55Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.21.1",
+    "notes": "## [1.21.1](https://github.com/Versune/enerthya-host/compare/v1.21.0...v1.21.1) (2026-12-20)\n\n\n### Bug Fixes\n\n* **security:** default-deny host bind mounts outside the app directory ([c07781e](https://github.com/Versune/enerthya-host/commit/c07781efb9386aed837a267889f4ed4cda0815c4))\n* **security:** update the mount error and remote-host rules ([7f24342](https://github.com/Versune/enerthya-host/commit/7f24342070280203862feb31a47ca3d0f7f68afc))"
+  },
+  {
     "version": "1.21.0",
     "published": "2026-12-20T14:38:50Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.21.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-20T08:29:27Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.20.0",
     "notes": "## [1.20.0](https://github.com/Versune/enerthya-host/compare/v1.19.0...v1.20.0) (2026-12-20)\n\n\n### Features\n\n* **cli:** add app-backups for one application ([f375edf](https://github.com/Versune/enerthya-host/commit/f375edf4131f03d2441bccea8a985181a4a90c44))"
-  },
-  {
-    "version": "1.19.0",
-    "published": "2026-12-20T08:07:41Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.19.0",
-    "notes": "## [1.19.0](https://github.com/Versune/enerthya-host/compare/v1.18.0...v1.19.0) (2026-12-20)\n\n\n### Features\n\n* **mcp:** list application backups and document the recovery checklist ([#359](https://github.com/Versune/enerthya-host/issues/359)) ([0550cf7](https://github.com/Versune/enerthya-host/commit/0550cf761b032a9a7fdacb29b3ad3e9c8a4182dd))"
   }
 ]
