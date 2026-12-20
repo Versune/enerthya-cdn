@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.27.0",
+    "published": "2026-12-20T18:21:50Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.27.0",
+    "notes": "## [1.27.0](https://github.com/Versune/enerthya-host/compare/v1.26.0...v1.27.0) (2026-12-20)\n\n\n### Features\n\n* **deployments:** filter the history by server ([e3f8070](https://github.com/Versune/enerthya-host/commit/e3f80702c3a1ef09b770d7c0016c2f5ff6254ed5))"
+  },
+  {
     "version": "1.26.0",
     "published": "2026-12-20T17:38:42Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.26.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-20T17:21:57Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.25.0",
     "notes": "## [1.25.0](https://github.com/Versune/enerthya-host/compare/v1.24.0...v1.25.0) (2026-12-20)\n\n\n### Features\n\n* **templates:** add the catalog generated for the CDN ([8fe545c](https://github.com/Versune/enerthya-host/commit/8fe545cd8f8c8520e584b33966ef284ae6d74094))"
-  },
-  {
-    "version": "1.24.0",
-    "published": "2026-12-20T16:59:24Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.24.0",
-    "notes": "## [1.24.0](https://github.com/Versune/enerthya-host/compare/v1.23.0...v1.24.0) (2026-12-20)\n\n\n### Features\n\n* **security:** seal application and database backups at rest ([971a3a4](https://github.com/Versune/enerthya-host/commit/971a3a4bdcc16b22aa1b16b994693f131cb3846b))"
   }
 ]
