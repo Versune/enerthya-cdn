@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.23.0",
+    "published": "2026-12-20T16:23:37Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.23.0",
+    "notes": "## [1.23.0](https://github.com/Versune/enerthya-host/compare/v1.22.0...v1.23.0) (2026-12-20)\n\n\n### Features\n\n* **db:** store a per-member deploy permission ([79039db](https://github.com/Versune/enerthya-host/commit/79039db08f24910288d879aca4ca72ed825347ab))\n* **members:** gate deploys on the member permission ([212eba2](https://github.com/Versune/enerthya-host/commit/212eba2c60254efeefc2d006916161d430e46ffa))"
+  },
+  {
     "version": "1.22.0",
     "published": "2026-12-20T16:00:08Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.22.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-20T14:55:55Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.21.1",
     "notes": "## [1.21.1](https://github.com/Versune/enerthya-host/compare/v1.21.0...v1.21.1) (2026-12-20)\n\n\n### Bug Fixes\n\n* **security:** default-deny host bind mounts outside the app directory ([c07781e](https://github.com/Versune/enerthya-host/commit/c07781efb9386aed837a267889f4ed4cda0815c4))\n* **security:** update the mount error and remote-host rules ([7f24342](https://github.com/Versune/enerthya-host/commit/7f24342070280203862feb31a47ca3d0f7f68afc))"
-  },
-  {
-    "version": "1.21.0",
-    "published": "2026-12-20T14:38:50Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.21.0",
-    "notes": "## [1.21.0](https://github.com/Versune/enerthya-host/compare/v1.20.0...v1.21.0) (2026-12-20)\n\n\n### Features\n\n* **cli:** add restore-backup for one backup ([2803640](https://github.com/Versune/enerthya-host/commit/2803640a9cac359338d35e77d2a159e7e48d2445))\n* **mcp:** queue an application backup restore ([38de40c](https://github.com/Versune/enerthya-host/commit/38de40ca5f129bf9c9528b618287c90e04b5f2fc))"
   }
 ]
