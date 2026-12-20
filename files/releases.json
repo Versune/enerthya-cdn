@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.19.0",
+    "published": "2026-12-20T08:07:41Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.19.0",
+    "notes": "## [1.19.0](https://github.com/Versune/enerthya-host/compare/v1.18.0...v1.19.0) (2026-12-20)\n\n\n### Features\n\n* **mcp:** list application backups and document the recovery checklist ([#359](https://github.com/Versune/enerthya-host/issues/359)) ([0550cf7](https://github.com/Versune/enerthya-host/commit/0550cf761b032a9a7fdacb29b3ad3e9c8a4182dd))"
+  },
+  {
     "version": "1.18.0",
     "published": "2026-12-20T07:41:29Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.18.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-20T07:28:04Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.17.0",
     "notes": "## [1.17.0](https://github.com/Versune/enerthya-host/compare/v1.16.2...v1.17.0) (2026-12-20)\n\n\n### Features\n\n* back up template data by default and export log matches ([#355](https://github.com/Versune/enerthya-host/issues/355)) ([6d604b2](https://github.com/Versune/enerthya-host/commit/6d604b272f0cf9f6ec053570aa26696d7318cd2b))"
-  },
-  {
-    "version": "1.16.2",
-    "published": "2026-12-20T07:08:07Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.16.2",
-    "notes": "## [1.16.2](https://github.com/Versune/enerthya-host/compare/v1.16.1...v1.16.2) (2026-12-20)\n\n\n### Bug Fixes\n\n* **install:** dump the database before migrations and restore it on rollback ([#353](https://github.com/Versune/enerthya-host/issues/353)) ([81018bc](https://github.com/Versune/enerthya-host/commit/81018bcd2a732accc0de6ee9c2e20ba6d94686f4))"
   }
 ]
