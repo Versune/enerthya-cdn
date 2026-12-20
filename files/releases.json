@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.26.0",
+    "published": "2026-12-20T17:38:42Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.26.0",
+    "notes": "## [1.26.0](https://github.com/Versune/enerthya-host/compare/v1.25.0...v1.26.0) (2026-12-20)\n\n\n### Features\n\n* **console:** add a server page with its applications and deployments ([f199906](https://github.com/Versune/enerthya-host/commit/f1999067b6de9b03440247128b8e696c12db860f))\n* **console:** link servers to their detail page ([84184c8](https://github.com/Versune/enerthya-host/commit/84184c883402851d63dd818b260000404d6045b8))"
+  },
+  {
     "version": "1.25.0",
     "published": "2026-12-20T17:21:57Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.25.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-20T16:59:24Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.24.0",
     "notes": "## [1.24.0](https://github.com/Versune/enerthya-host/compare/v1.23.0...v1.24.0) (2026-12-20)\n\n\n### Features\n\n* **security:** seal application and database backups at rest ([971a3a4](https://github.com/Versune/enerthya-host/commit/971a3a4bdcc16b22aa1b16b994693f131cb3846b))"
-  },
-  {
-    "version": "1.23.0",
-    "published": "2026-12-20T16:23:37Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.23.0",
-    "notes": "## [1.23.0](https://github.com/Versune/enerthya-host/compare/v1.22.0...v1.23.0) (2026-12-20)\n\n\n### Features\n\n* **db:** store a per-member deploy permission ([79039db](https://github.com/Versune/enerthya-host/commit/79039db08f24910288d879aca4ca72ed825347ab))\n* **members:** gate deploys on the member permission ([212eba2](https://github.com/Versune/enerthya-host/commit/212eba2c60254efeefc2d006916161d430e46ffa))"
   }
 ]
