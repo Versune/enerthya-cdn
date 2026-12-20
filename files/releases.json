@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.24.0",
+    "published": "2026-12-20T16:59:24Z",
+    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.24.0",
+    "notes": "## [1.24.0](https://github.com/Versune/enerthya-host/compare/v1.23.0...v1.24.0) (2026-12-20)\n\n\n### Features\n\n* **security:** seal application and database backups at rest ([971a3a4](https://github.com/Versune/enerthya-host/commit/971a3a4bdcc16b22aa1b16b994693f131cb3846b))"
+  },
+  {
     "version": "1.23.0",
     "published": "2026-12-20T16:23:37Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.23.0",
@@ -10,11 +16,5 @@
     "published": "2026-12-20T16:00:08Z",
     "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.22.0",
     "notes": "## [1.22.0](https://github.com/Versune/enerthya-host/compare/v1.21.1...v1.22.0) (2026-12-20)\n\n\n### Features\n\n* **members:** allow members to deploy and roll back ([11e3e19](https://github.com/Versune/enerthya-host/commit/11e3e191dcb1a1ff9842eee8b715cda8b638b1e6))"
-  },
-  {
-    "version": "1.21.1",
-    "published": "2026-12-20T14:55:55Z",
-    "url": "https://github.com/Versune/enerthya-host/releases/tag/v1.21.1",
-    "notes": "## [1.21.1](https://github.com/Versune/enerthya-host/compare/v1.21.0...v1.21.1) (2026-12-20)\n\n\n### Bug Fixes\n\n* **security:** default-deny host bind mounts outside the app directory ([c07781e](https://github.com/Versune/enerthya-host/commit/c07781efb9386aed837a267889f4ed4cda0815c4))\n* **security:** update the mount error and remote-host rules ([7f24342](https://github.com/Versune/enerthya-host/commit/7f24342070280203862feb31a47ca3d0f7f68afc))"
   }
 ]
