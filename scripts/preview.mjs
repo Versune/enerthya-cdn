@@ -24,7 +24,7 @@ const port = Number(process.argv[2] ?? 8788);
 createServer(async (request, response) => {
   const { method, url } = request;
   const answer = await worker.fetch(
-    new Request(new URL(url, `http://127.0.0.1:${port}`), { method }),
+    new Request(`http://127.0.0.1:${port}${url}`, { method }),
     {},
     { waitUntil() {} },
   );
