@@ -345,7 +345,8 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 100% 45%;
+        /* The picture has air above the blades for the menu: never crop its top. */
+        object-position: 72% 0;
       }
       .hero-text {
         position: relative;
@@ -721,8 +722,8 @@
           <source srcset="/?asset=hero.avif" type="image/avif" />
           <img
             src="/?asset=hero.webp"
-            width="2200"
-            height="1048"
+            width="2800"
+            height="942"
             fetchpriority="high"
             alt="A escultura de cobre da Enerthya aberta: as lâminas separadas no ar, acima do servidor cor de vinho."
           />
