@@ -3,12 +3,13 @@
  *
  * Small files are in files/ on the main branch, packages are on the packages
  * branch. This fetches them from GitHub, keeps copies in Cloudflare's cache and
- * holds no key.
+ * holds no key. The address / is a page about them, made from page/.
  */
 const REPO = 'https://raw.githubusercontent.com/Versune/enerthya-cdn';
 const HOME = 'https://enerthya.website/host';
 
 const YEAR = 31_536_000;
+const DAY = 86_400;
 const FIVE_MINUTES = 300;
 
 const TYPES = {
@@ -75,24 +76,120 @@ async function load({ url, type, seconds }) {
   return response;
 }
 
+/** What the page loads, asked for as /?asset=name so that no other address is taken. */
+const ASSETS = new Map([
+  ['favicon.png', 'image/png'],
+  ['host-grotesk.woff2', 'font/woff2'],
+  ['ibm-plex-mono.woff2', 'font/woff2'],
+  ['symbol.svg', 'image/svg+xml'],
+  ['symbol-color-800.webp', 'image/webp'],
+  ['symbol-color-1600.webp', 'image/webp'],
+]);
+
+const PAGE_HEADERS = {
+  ...SAFE,
+  'cache-control': `public, max-age=${FIVE_MINUTES}`,
+  'content-security-policy':
+    "default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; " +
+    "script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  'content-type': 'text/html; charset=utf-8',
+};
+
+const escape = (value) => String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+const day = (value) =>
+  new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(value));
+
+/** A value that came from a file, or an error when it does not look as it should. */
+function expect(value, pattern) {
+  if (!pattern.test(value)) throw new Error(`Unexpected value: ${value}`);
+  return value;
+}
+
+const VERSION = /^\d+\.\d+\.\d+$/;
+const packagePath = (version) => `/packages/v${version}/enerthya-host-v${version}.tar.gz`;
+const releasePage = (version) => `https://github.com/Versune/enerthya-host/releases/tag/v${version}`;
+
+/** The page with the newest version, the ones before it and the catalog in place. */
+export function render(page, newest, releases, templates) {
+  const version = expect(newest.version, VERSION);
+  const older = releases.filter((release) => release.version !== version);
+  const values = {
+    version,
+    version_length: version.length,
+    published: day(newest.published),
+    sha256: expect(newest.sha256, /^[0-9a-f]{64}$/),
+    package: packagePath(version),
+    release: releasePage(version),
+    older: older
+      .map(({ version, published }) => {
+        expect(version, VERSION);
+        return (
+          `<li><b>${version}</b><span>${escape(day(published))}</span>` +
+          `<a href="${releasePage(version)}">O que mudou na ${version}</a>` +
+          `<a href="${packagePath(version)}">Baixar ${version}</a></li>`
+        );
+      })
+      .join('\n          '),
+    apps: templates
+      .map(({ id, name }) => {
+        expect(id, /^[a-z0-9][a-z0-9-]*$/);
+        return `<li><a href="/enerthya-host/templates/${id}.json">${escape(name)}</a></li>`;
+      })
+      .join('\n          '),
+  };
+  return page.replace(/\{\{(\w+)\}\}/g, (_, name) => {
+    if (!Object.hasOwn(values, name)) throw new Error(`Nothing to put in {{${name}}}`);
+    return values[name];
+  });
+}
+
+async function home() {
+  const read = async (path) => {
+    const upstream = await fetch(`${REPO}/main/${path}`, {
+      headers: { 'user-agent': 'enerthya-cdn' },
+    });
+    if (!upstream.ok) throw new Error(`GitHub answered ${upstream.status}.`);
+    return upstream.text();
+  };
+  const [page, newest, releases, catalog] = await Promise.all([
+    read('page/index.html'),
+    read('files/versions.json').then(JSON.parse),
+    read('files/releases.json').then(JSON.parse),
+    read('files/enerthya-host/templates/index.json').then(JSON.parse),
+  ]);
+  return new Response(render(page, newest['enerthya-host'], releases, catalog.templates), {
+    headers: PAGE_HEADERS,
+  });
+}
+
 export default {
   async fetch(request, _env, context) {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return plain(405, 'Only GET and HEAD.', { allow: 'GET, HEAD' });
     }
     const url = new URL(request.url);
-    if (url.pathname === '/') return Response.redirect(HOME, 302);
+    const root = url.pathname === '/';
+    const name = root ? url.searchParams.get('asset') : null;
+    const asset = ASSETS.has(name) ? name : null;
 
-    const file = resolve(url.pathname);
-    if (!file) return plain(404, 'There is no such file here.');
+    const file = asset
+      ? { url: `${REPO}/main/page/assets/${asset}`, type: ASSETS.get(asset), seconds: DAY }
+      : resolve(url.pathname);
+    if (!file && !root) return plain(404, 'There is no such file here.');
 
     // Without the query string, so that it cannot be used to skip the cache.
-    const key = new Request(url.origin + url.pathname);
+    const key = new Request(url.origin + url.pathname + (asset ? `?asset=${asset}` : ''));
     let response = await caches.default.match(key);
     if (!response) {
       try {
-        response = await load(file);
-      } catch {
+        response = file ? await load(file) : await home();
+      } catch (error) {
+        if (!file) {
+          // Without the page, / still leads to the product.
+          console.error('The page could not be made:', error);
+          return Response.redirect(HOME, 302);
+        }
         return plain(502, 'GitHub did not answer. Try again in a minute.');
       }
       if (response.ok) context.waitUntil(caches.default.put(key, response.clone()));

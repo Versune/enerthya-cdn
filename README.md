@@ -19,6 +19,7 @@ sudo bash install.sh --with-runtime
 
 | Address | File |
 |---|---|
+| `/` | a page with the commands, the versions and the catalog |
 | `/install.sh` | the installer of the newest release |
 | `/versions.json` | the newest version, its package and its checksum |
 | `/releases.json` | the last three releases and their notes |
@@ -34,6 +35,7 @@ Any other address is a 404. The catalog is what the panel reads: NGINX, Uptime K
 
 ```
 files/             what the CDN serves, on the main branch
+page/              the page at /, its images, fonts and their licences
 packages (branch)  the packages of the last three releases, in one commit without history
 src/worker.js      the Cloudflare Worker that answers for cdn.enerthya.website
 scripts/sync.sh    copies new releases of Enerthya Host into this repository
@@ -49,6 +51,12 @@ package, because a published version never changes. There is no key to hold.
 GitHub pauses scheduled workflows in a repository without activity for 60 days. The start from
 Enerthya Host's release still arrives then; to bring the schedule back, enable the workflow again.
 
+The page at `/` is `page/index.html`, filled in by the Worker with `versions.json`, `releases.json`
+and the catalog, so a release or a new template shows up in it within five minutes and without a
+deploy. What it loads is asked for as `/?asset=<name>`, from the list in `src/worker.js`, and takes
+no other address; to change an image, give it a new name, because copies are kept for a day. When the
+page cannot be made, `/` redirects to the site of Enerthya Host.
+
 The checksum comes from the same place as the package. It catches a broken download; it does not
 prove who made the file. The release page of Enerthya Host has the original `SHA256SUMS`.
 
@@ -56,6 +64,7 @@ prove who made the file. The release page of Enerthya Host has the original `SHA
 
 ```sh
 npm test
+node scripts/preview.mjs   # the Worker with the files of this working tree, on this computer
 bash scripts/sync.sh      # needs gh; commits here, pushes only with --push
 npx wrangler deploy        # manual deploy
 ```
