@@ -1,0 +1,870 @@
+<!doctype html>
+<!--
+  The page at https://cdn.enerthya.website/. src/worker.js fills in the names between
+  double braces from files/versions.json, files/releases.json and the template catalog, so a
+  new release shows up here on its own. Assets are in page/assets and are asked for as
+  /?asset=name, which leaves every other address of the CDN as it was.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enerthya CDN: instalador e pacotes do Enerthya Host</title>
+    <meta
+      name="description"
+      content="O instalador, os pacotes das três últimas versões e o catálogo de aplicações do Enerthya Host."
+    />
+    <meta name="theme-color" content="#2b0a15" />
+    <link rel="canonical" href="https://cdn.enerthya.website/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://cdn.enerthya.website/" />
+    <meta property="og:title" content="As peças do Enerthya Host" />
+    <meta
+      property="og:description"
+      content="O instalador, os pacotes das três últimas versões e o catálogo de aplicações que o painel lê."
+    />
+    <meta property="og:image" content="https://enerthya.website/assets/og-host.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/?asset=favicon.png" />
+    <link rel="preload" href="/?asset=host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <style>
+      @font-face {
+        font-family: 'Host Grotesk';
+        src: url('/?asset=host-grotesk.woff2') format('woff2');
+        font-weight: 300 800;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        src: url('/?asset=ibm-plex-mono.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: dark;
+
+        /* wine: surfaces, from the deepest to the highest */
+        --wine-1: #1d070e;
+        --wine-2: #2b0a15;
+        --wine-3: #3d0f1e;
+        --wine-4: #5c1429;
+        --line: #5a2735;
+        --edge: #9c6470; /* edge of a control, 3:1 or more */
+
+        /* copper: actions, the newest version and the sculpture */
+        --copper: #f2a680;
+        --copper-high: #ffc3a3;
+        --copper-sheet: #e9a17f;
+        --on-copper: #2b0a15;
+
+        /* text */
+        --ink: #fdf0e9;
+        --ink-2: #e3bfb4;
+
+        --font: 'Host Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        --mono: 'IBM Plex Mono', Consolas, monospace;
+
+        --radius: 8px;
+        --radius-l: 14px;
+        --side: clamp(20px, 5vw, 72px);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--wine-2);
+        color: var(--ink);
+        font-family: var(--font);
+        font-size: 100%;
+        line-height: 1.5;
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd,
+      figure,
+      pre {
+        margin: 0;
+        padding: 0;
+      }
+      ul,
+      ol {
+        list-style: none;
+      }
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      code,
+      pre {
+        font-family: var(--mono);
+      }
+      ::selection {
+        background: var(--copper);
+        color: var(--on-copper);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .skip {
+        position: absolute;
+        left: var(--side);
+        top: -80px;
+        z-index: 20;
+        padding: 12px 18px;
+        background: var(--ink);
+        color: var(--wine-2);
+        border-radius: var(--radius);
+      }
+      .skip:focus {
+        top: 12px;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      /* the official symbol, painted in the colour of the text */
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1875rem;
+        letter-spacing: -0.015em;
+      }
+      .symbol {
+        display: block;
+        width: 34px;
+        aspect-ratio: 1022 / 774;
+        background: currentColor;
+        -webkit-mask: url('/?asset=symbol.webp') center / contain no-repeat;
+        mask: url('/?asset=symbol.webp') center / contain no-repeat;
+      }
+
+      /* actions */
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 0 24px;
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        background: none;
+        font-size: 1.0625rem;
+        font-weight: 560;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background-color 0.18s var(--ease),
+          border-color 0.18s var(--ease),
+          transform 0.18s var(--ease);
+      }
+      .button:active {
+        transform: scale(0.98);
+      }
+      .button--solid {
+        background: var(--copper);
+        color: var(--on-copper);
+      }
+      .button--line {
+        border-color: var(--edge);
+      }
+      .icon {
+        flex: none;
+        width: 1.15em;
+        height: 1.15em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* a command and its copy button */
+      .command {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-width: 0;
+      }
+      .command pre {
+        min-width: 0;
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      html:not(.js) .copy {
+        display: none;
+      }
+      .copy {
+        flex: none;
+        min-height: 44px;
+        padding: 0 18px;
+        font-size: 1rem;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .button--solid:hover {
+          background: var(--copper-high);
+        }
+        .button--line:hover {
+          border-color: var(--ink);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      .together {
+        white-space: nowrap;
+      }
+      @media (max-width: 359px) {
+        .together {
+          white-space: normal;
+        }
+      }
+
+      h1,
+      h2 {
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
+        line-height: 1.04;
+      }
+      h3 {
+        font-size: 1.3125rem;
+        font-weight: 560;
+        letter-spacing: -0.02em;
+      }
+      section:focus,
+      main:focus {
+        outline: none;
+      }
+      main p {
+        text-wrap: pretty;
+      }
+
+      .top {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px var(--side);
+      }
+      .product {
+        margin-left: -5px;
+        font-weight: 400;
+      }
+      .top nav {
+        display: flex;
+        gap: 8px;
+        margin-right: -16px;
+      }
+      .top nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 16px;
+        font-weight: 500;
+        text-decoration: none;
+        text-underline-offset: 8px;
+      }
+      .top nav a:hover {
+        text-decoration: underline;
+        text-decoration-color: var(--copper);
+        text-decoration-thickness: 2px;
+      }
+      .menu-button {
+        display: none;
+      }
+
+      .hero {
+        position: relative;
+        min-height: max(640px, min(88svh, 54vw));
+        padding: 0 var(--side);
+        overflow: hidden;
+        background: #4a1020;
+      }
+      .hero img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 100% 45%;
+      }
+      .hero-text {
+        position: relative;
+        width: 46%;
+        padding-top: clamp(140px, 11.5vw, 260px);
+      }
+      h1 {
+        font-size: clamp(3rem, 5.8vw, 8rem);
+        line-height: 0.98;
+      }
+      .hero-text p {
+        max-width: 27em;
+        margin: 26px 0 32px;
+        font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+      }
+
+      .install {
+        padding: clamp(80px, 9vw, 136px) var(--side);
+      }
+      .ways {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px clamp(40px, 6vw, 96px);
+        margin-top: clamp(36px, 4vw, 56px);
+      }
+      .ways > div {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .ways .command {
+        margin: 14px 0 24px;
+      }
+      .ways .button {
+        margin-top: auto;
+      }
+      .note {
+        margin-top: 40px;
+        color: var(--ink-2);
+      }
+      .note code,
+      .sum p code {
+        font-size: 0.9em;
+      }
+
+      /* the newest version: a sheet of copper */
+      .versions {
+        display: grid;
+        grid-template-columns: 7fr 5fr;
+        background: var(--copper-sheet);
+        color: var(--on-copper);
+      }
+      .versions h2 {
+        font-size: 1.5rem;
+        font-weight: 560;
+        letter-spacing: -0.025em;
+      }
+      .newest,
+      .sum {
+        padding: clamp(64px, 7vw, 104px) var(--side);
+      }
+      .sum {
+        padding-left: 0;
+      }
+      .number {
+        margin: 4px 0 16px -0.04em;
+        /* six characters fill the column; a longer version gets smaller */
+        font-size: clamp(33rem / var(--chars), 93vw / var(--chars), 90rem / var(--chars));
+        font-weight: 300;
+        letter-spacing: -0.065em;
+        line-height: 0.9;
+      }
+      .newest .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 28px;
+      }
+      .newest .actions a:not(.button) {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-weight: 560;
+        text-underline-offset: 6px;
+      }
+      .newest p:not(.number) {
+        max-width: 30em;
+        margin-bottom: 28px;
+        font-size: 1.125rem;
+      }
+      .versions .button {
+        background: var(--on-copper);
+        color: var(--ink);
+      }
+      .versions :focus-visible {
+        outline-color: var(--on-copper);
+      }
+      .sum > code {
+        display: block;
+        margin: 14px 0 24px;
+        font-size: 1.125rem;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+      .sum p {
+        margin-top: 28px;
+      }
+      .older {
+        grid-column: 1 / -1;
+        padding: 20px var(--side) 28px;
+        background: var(--wine-4);
+        color: var(--ink);
+      }
+      .older :focus-visible {
+        outline-color: var(--ink);
+      }
+      .older li {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 4px 40px;
+        padding: 10px 0;
+      }
+      .older b {
+        font-size: 1.5rem;
+        font-weight: 400;
+        letter-spacing: -0.03em;
+      }
+      .older a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        text-underline-offset: 6px;
+      }
+
+      .apps {
+        display: grid;
+        grid-template-columns: 4fr 8fr;
+        gap: 40px clamp(40px, 6vw, 96px);
+        padding: clamp(88px, 11vw, 168px) var(--side);
+      }
+      .apps p {
+        margin-top: 20px;
+        font-size: 1.125rem;
+        color: var(--ink-2);
+      }
+      .apps ul {
+        columns: 2;
+        column-gap: 48px;
+      }
+      .apps li {
+        break-inside: avoid;
+      }
+      .apps li a {
+        display: block;
+        padding: 7px 0;
+        font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem);
+        letter-spacing: -0.035em;
+        line-height: 1.2;
+        text-decoration: none;
+        transition: color 0.18s var(--ease);
+      }
+      .apps li a:hover {
+        color: var(--copper);
+      }
+
+      .addresses {
+        padding: clamp(72px, 8vw, 120px) var(--side);
+        background: var(--wine-3);
+      }
+      .addresses dl {
+        margin-top: clamp(32px, 4vw, 56px);
+      }
+      .addresses dl > div {
+        display: grid;
+        grid-template-columns: 7fr 5fr;
+        align-items: center;
+        gap: 2px 48px;
+        min-height: 56px;
+        border-top: 1px solid var(--line);
+      }
+      .addresses dt {
+        min-width: 0;
+        font-family: var(--mono);
+        overflow-wrap: anywhere;
+      }
+      .addresses dt a {
+        display: inline-block;
+        padding: 10px 0;
+        text-decoration-color: var(--copper);
+        text-underline-offset: 6px;
+      }
+      .addresses dd {
+        color: var(--ink-2);
+      }
+
+      .foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 40px;
+        padding: 36px var(--side) 44px;
+        background: var(--wine-1);
+        color: var(--ink-2);
+      }
+      .foot ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 28px;
+      }
+      .foot a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        text-decoration: none;
+      }
+      .foot a:hover {
+        color: var(--ink);
+        text-decoration: underline;
+      }
+
+      @media (max-width: 1100px) {
+        .hero {
+          min-height: 0;
+          background: var(--wine-2);
+        }
+        .hero img {
+          position: static;
+          width: calc(100% + var(--side) * 2);
+          max-width: none;
+          height: auto;
+          margin-top: 20px;
+          margin-inline: calc(var(--side) * -1);
+          object-position: 50% 60%;
+          -webkit-mask: linear-gradient(transparent, #000 16%, #000 78%, transparent);
+          mask: linear-gradient(transparent, #000 16%, #000 78%, transparent);
+        }
+        .hero-text {
+          width: auto;
+          padding-top: 0;
+        }
+        h1 {
+          font-size: clamp(2.5rem, 12.4vw, 5rem);
+        }
+        .hero-text p {
+          margin: 18px 0 26px;
+        }
+      }
+      @media (max-width: 1000px) {
+        .ways,
+        .versions,
+        .apps {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .sum {
+          padding: 0 var(--side) 64px;
+        }
+      }
+      @media (max-width: 760px) {
+        .top {
+          padding-block: 10px;
+        }
+        .js .menu-button {
+          display: inline-flex;
+          align-items: center;
+          min-height: 44px;
+          padding: 0 14px;
+          border: 1px solid var(--edge);
+          border-radius: var(--radius);
+          background: rgb(29 7 14 / 60%);
+          font-weight: 560;
+        }
+        .menu-button > span {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .menu-button .closes,
+        .menu-button[aria-expanded='true'] .opens {
+          display: none;
+        }
+        .menu-button[aria-expanded='true'] .closes {
+          display: inline-flex;
+        }
+        .top nav {
+          margin: 0;
+        }
+        .js .top nav {
+          position: absolute;
+          top: 64px;
+          left: var(--side);
+          right: var(--side);
+          display: none;
+          flex-direction: column;
+          gap: 0;
+          padding: 10px;
+          border-radius: var(--radius-l);
+          background: var(--wine-1);
+          box-shadow: 0 24px 60px rgb(12 2 5 / 70%);
+        }
+        .js .top nav.is-open {
+          display: flex;
+        }
+        .js .top nav a {
+          min-height: 52px;
+          font-size: 1.1875rem;
+        }
+        html:not(.js) .top,
+        html:not(.js) .top nav {
+          position: static;
+          flex-wrap: wrap;
+        }
+        .hero-text .button {
+          width: 100%;
+        }
+        /* whole, the installer's address is as wide as a 375 px screen allows */
+        .command pre {
+          font-size: 0.875rem;
+        }
+        .older li {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 0 16px;
+        }
+        .older span {
+          flex-basis: calc(100% - 120px);
+          text-align: right;
+        }
+        .apps ul {
+          column-gap: 20px;
+        }
+        .apps li a {
+          font-size: 1.5rem;
+          padding: 9px 0;
+        }
+        .addresses dl > div {
+          grid-template-columns: minmax(0, 1fr);
+          padding: 12px 0;
+        }
+        .addresses dt a {
+          padding: 4px 0;
+        }
+        .foot {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <header class="top">
+      <a class="brand" href="/" aria-label="Enerthya CDN, início"><span class="symbol"></span>Enerthya <span class="product">CDN</span></a>
+      <button class="menu-button" type="button" aria-controls="navegacao" aria-expanded="false">
+        <span class="opens"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>Menu</span>
+        <span class="closes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Fechar</span>
+      </button>
+      <nav id="navegacao" aria-label="Navegação principal">
+        <a href="#versoes">Versões</a>
+        <a href="#aplicacoes">Aplicações</a>
+        <a href="#enderecos">Endereços</a>
+        <a href="https://enerthya.website/host">Conhecer o Host</a>
+      </nav>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <section class="hero" aria-labelledby="titulo">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/?asset=hero-small.avif" type="image/avif" width="1100" height="1048" />
+          <source media="(max-width: 1100px)" srcset="/?asset=hero-medium.avif" type="image/avif" width="1408" height="1048" />
+          <source srcset="/?asset=hero.avif" type="image/avif" />
+          <img
+            src="/?asset=hero.webp"
+            width="2200"
+            height="1048"
+            fetchpriority="high"
+            alt="A escultura de cobre da Enerthya aberta: as lâminas separadas no ar, acima do servidor cor de vinho."
+          />
+        </picture>
+        <div class="hero-text">
+          <h1 id="titulo">As peças do Enerthya Host</h1>
+          <p>O instalador, os pacotes das três últimas versões e o catálogo de aplicações que o painel lê.</p>
+          <a class="button button--solid" href="#instalar">Instalar no servidor</a>
+        </div>
+      </section>
+
+      <section class="install" id="instalar" aria-labelledby="instalar-titulo" tabindex="-1">
+        <h2 id="instalar-titulo">Instale agora ou leia antes</h2>
+        <div class="ways">
+          <div>
+            <h3>Direto</h3>
+            <div class="command">
+              <pre><code>curl -fsSL https://cdn.enerthya.website/install.sh | <span class="together">sudo bash -s -- --with-runtime</span></code></pre>
+            </div>
+            <button class="button button--line copy" type="button" data-name="Comando" data-copy="curl -fsSL https://cdn.enerthya.website/install.sh | sudo bash -s -- --with-runtime">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copiar comando</span>
+            </button>
+          </div>
+          <div>
+            <h3>Lendo o instalador primeiro</h3>
+            <div class="command">
+              <pre><code>curl -fsSL https://cdn.enerthya.website/install.sh -o install.sh
+less install.sh
+<span class="together">sudo bash install.sh --with-runtime</span></code></pre>
+            </div>
+            <button class="button button--line copy" type="button" data-name="Grupo de comandos" data-copy="curl -fsSL https://cdn.enerthya.website/install.sh -o install.sh&#10;less install.sh&#10;sudo bash install.sh --with-runtime">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copiar os três</span>
+            </button>
+          </div>
+        </div>
+        <p class="note"><code>--with-runtime</code> dá ao painel acesso de administrador ao Docker do servidor.</p>
+      </section>
+
+      <section class="versions" id="versoes" aria-labelledby="versoes-titulo" tabindex="-1">
+        <div class="newest">
+          <h2 id="versoes-titulo">Versão mais nova</h2>
+          <p class="number" style="--chars: {{version_length}}">{{version}}</p>
+          <p>Publicada em {{published}}.</p>
+          <div class="actions">
+            <a class="button" href="{{package}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Baixar o pacote</a>
+            <a href="{{release}}">O que mudou (em inglês)</a>
+          </div>
+        </div>
+        <div class="sum">
+          <h3>Soma SHA-256 do pacote</h3>
+          <code>{{sha256}}</code>
+          <button class="button copy" type="button" data-name="Soma" data-copy="{{sha256}}">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copiar soma</span>
+          </button>
+          <p>
+            Ela acusa um download com defeito, mas não prova quem fez o arquivo. O <code>SHA256SUMS</code> original
+            está na <a href="{{release}}">página da versão no GitHub</a>.
+          </p>
+        </div>
+        <ul class="older" aria-label="Versões anteriores disponíveis">
+          {{older}}
+        </ul>
+      </section>
+
+      <section class="apps" id="aplicacoes" aria-labelledby="aplicacoes-titulo" tabindex="-1">
+        <div>
+          <h2 id="aplicacoes-titulo">Aplicações do catálogo</h2>
+          <p>São as que aparecem em Templates, no painel. Cada nome abre o arquivo que ele lê.</p>
+        </div>
+        <ul>
+          {{apps}}
+        </ul>
+      </section>
+
+      <section class="addresses" id="enderecos" aria-labelledby="enderecos-titulo" tabindex="-1">
+        <h2 id="enderecos-titulo">O que fica em cada endereço</h2>
+        <dl>
+          <div><dt><a href="/install.sh">/install.sh</a></dt><dd>O instalador da versão mais nova</dd></div>
+          <div><dt><a href="/versions.json">/versions.json</a></dt><dd>A versão mais nova, o pacote e a soma dele</dd></div>
+          <div><dt><a href="/releases.json">/releases.json</a></dt><dd>As três últimas versões e suas notas</dd></div>
+          <div><dt>/packages/vX.Y.Z/enerthya-host-vX.Y.Z.tar.gz</dt><dd>O pacote de uma dessas versões</dd></div>
+          <div><dt>/packages/vX.Y.Z/SHA256SUMS</dt><dd>A soma do pacote</dd></div>
+          <div><dt><a href="/enerthya-host/templates">/enerthya-host/templates</a></dt><dd>O catálogo de aplicações</dd></div>
+          <div><dt>/enerthya-host/templates/&lt;id&gt;.json</dt><dd>Uma aplicação do catálogo</dd></div>
+          <div><dt><a href="/images/logo.png">/images/logo.png</a></dt><dd>O símbolo da Enerthya</dd></div>
+          <div><dt><a href="/images/enerthya-host.png">/images/enerthya-host.png</a></dt><dd>A capa do Enerthya Host</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Enerthya é uma iniciativa independente de software.</p>
+      <ul>
+        <li><a href="https://enerthya.website">Site da Enerthya</a></li>
+        <li><a href="https://github.com/Versune/enerthya-host">Host no GitHub</a></li>
+        <li><a href="https://x.com/enerthya">Enerthya no X</a></li>
+      </ul>
+    </footer>
+    <p class="sr-only" role="status" id="aviso"></p>
+    <script>
+      // The phone menu and the copy buttons. Without JavaScript the menu is always
+      // in sight and the copy buttons are not shown.
+      const menu = document.querySelector('.menu-button');
+      const nav = document.getElementById('navegacao');
+      const open = (yes) => {
+        menu.setAttribute('aria-expanded', String(yes));
+        nav.classList.toggle('is-open', yes);
+      };
+      menu.addEventListener('click', () => open(menu.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('click', (event) => {
+        if (event.target.closest('a')) open(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || menu.getAttribute('aria-expanded') !== 'true') return;
+        open(false);
+        menu.focus();
+      });
+      matchMedia('(max-width: 760px)').addEventListener('change', () => open(false));
+
+      const said = document.getElementById('aviso');
+      for (const button of document.querySelectorAll('[data-copy]')) {
+        const label = button.querySelector('span');
+        const before = label.textContent;
+        let back;
+        button.addEventListener('click', async () => {
+          clearTimeout(back);
+          // The shorter word must not make the button shrink.
+          button.style.minWidth ||= `${Math.ceil(button.getBoundingClientRect().width)}px`;
+          try {
+            await navigator.clipboard.writeText(button.dataset.copy);
+            label.textContent = 'Copiado';
+            said.textContent = `${button.dataset.name}: copiado.`;
+          } catch {
+            label.textContent = 'Não copiou';
+            said.textContent = `${button.dataset.name}: não foi possível copiar. Selecione o texto.`;
+          }
+          back = setTimeout(() => {
+            label.textContent = before;
+            said.textContent = '';
+          }, 2500);
+        });
+      }
+    </script>
+  </body>
+</html>
