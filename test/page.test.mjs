@@ -102,13 +102,21 @@ test('a new release and a new template show up on their own', () => {
 test('the commands and every link lead somewhere', async () => {
   const html = await (await get('/')).text();
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id));
-  const links = [...html.matchAll(/\s(?:href|src|srcset)="([^"]+)"/g)].map(([, link]) => link);
+  // A srcset is a list of addresses, each one followed by its width.
+  const links = [...html.matchAll(/\s(?:href|src|srcset)="([^"]+)"/g)].flatMap(([, list]) =>
+    list.split(', ').map((link) => link.replace(/ \d+w$/, '')),
+  );
   assert.ok(links.length > 30);
   const outside = new Set();
   for (const link of links) {
     if (link.startsWith('#')) assert.ok(ids.has(link.slice(1)), link);
     else if (link.startsWith('/packages/')) assert.ok(resolve(link), link);
-    else if (link.startsWith('/')) assert.equal((await get(link)).status, 200, link);
+    else if (link.startsWith('/')) {
+      const response = await get(link);
+      assert.equal(response.status, 200, link);
+      // An asset that is not in the list would answer with the page itself.
+      if (link !== '/') assert.doesNotMatch(response.headers.get('content-type'), /html/, link);
+    }
     else outside.add(link);
   }
   assert.deepEqual(
@@ -136,7 +144,7 @@ test('the commands and every link lead somewhere', async () => {
 });
 
 test('each asset is served through / alone, and only if it is listed', async () => {
-  const types = { avif: 'image/avif', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2' };
+  const types = { png: 'image/png', svg: 'image/svg+xml', webp: 'image/webp', woff2: 'font/woff2' };
   for (const name of assets) {
     const response = await get(`/?asset=${name}`);
     assert.equal(response.status, 200, name);

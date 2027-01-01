@@ -79,13 +79,11 @@ async function load({ url, type, seconds }) {
 /** What the page loads, asked for as /?asset=name so that no other address is taken. */
 const ASSETS = new Map([
   ['favicon.png', 'image/png'],
-  ['hero.avif', 'image/avif'],
-  ['hero.webp', 'image/webp'],
-  ['hero-medium.avif', 'image/avif'],
-  ['hero-small.avif', 'image/avif'],
   ['host-grotesk.woff2', 'font/woff2'],
   ['ibm-plex-mono.woff2', 'font/woff2'],
-  ['symbol.webp', 'image/webp'],
+  ['symbol.svg', 'image/svg+xml'],
+  ['symbol-color-800.webp', 'image/webp'],
+  ['symbol-color-1600.webp', 'image/webp'],
 ]);
 
 const PAGE_HEADERS = {
