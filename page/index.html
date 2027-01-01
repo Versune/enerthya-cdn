@@ -65,6 +65,7 @@
         /* text */
         --ink: #fdf0e9;
         --ink-2: #e3bfb4;
+        --bad: #ffd75e;
 
         --font: 'Host Grotesk', 'Helvetica Neue', Arial, sans-serif;
         --mono: 'IBM Plex Mono', Consolas, monospace;
@@ -445,6 +446,11 @@
       .versions .button {
         background: var(--on-copper);
         color: var(--ink);
+      }
+      /* after the button colours above, so that a failure always shows */
+      .copy.copy.has-failed {
+        border-color: var(--bad);
+        color: var(--bad);
       }
       .versions :focus-visible {
         outline-color: var(--on-copper);
@@ -859,6 +865,7 @@ less install.sh
         let back;
         button.addEventListener('click', async () => {
           clearTimeout(back);
+          button.classList.remove('has-failed');
           // The shorter word must not make the button shrink.
           button.style.minWidth ||= `${Math.ceil(button.getBoundingClientRect().width)}px`;
           try {
@@ -866,10 +873,12 @@ less install.sh
             label.textContent = 'Copiado';
             said.textContent = `${button.dataset.name}: copiado.`;
           } catch {
+            button.classList.add('has-failed');
             label.textContent = 'Não copiou';
             said.textContent = `${button.dataset.name}: não foi possível copiar. Selecione o texto.`;
           }
           back = setTimeout(() => {
+            button.classList.remove('has-failed');
             label.textContent = before;
             said.textContent = '';
           }, 2500);
